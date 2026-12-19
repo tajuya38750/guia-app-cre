@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#E30613">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PPAA Cruz Roja">
+  <title>Guía de Primeros Auxilios — Cruz Roja Española</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO — CRUZ ROJA ESPAÑOLA (100% OFFLINE, CERO DEPENDENCIAS)
+       ========================================================================== */
+    :root {
+      --red: #E30613;
+      --red-dark: #B0000D;
+      --red-deeper: #8C000A;
+      --red-soft: #FDF0F1;
+      --red-border: #F5C2C6;
+      --white: #FFFFFF;
+      --bg: #F4F6F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #E2E6EA;
+      --text: #1A1D20;
+      --text-muted: #5A626A;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FCD34D;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --shadow-sm: 0 2px 6px rgba(26, 29, 32, 0.05);
+      --shadow-md: 0 6px 18px rgba(26, 29, 32, 0.08);
+      --shadow-red: 0 8px 22px rgba(227, 6, 19, 0.28);
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --header-h: 62px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.dark {
+      --red: #F02833;
+      --red-dark: #C8101C;
+      --red-deeper: #7A0008;
+      --red-soft: #2E1517;
+      --red-border: #5C2529;
+      --bg: #0E1116;
+      --surface: #171C24;
+      --surface-alt: #1E242E;
+      --border: #2A323F;
+      --text: #F2F4F7;
+      --text-muted: #A1AAB7;
+      --amber: #FBBF24;
+      --amber-dark: #FDE68A;
+      --amber-bg: #261E0D;
+      --amber-border: #6B4D10;
+      --green: #4ADE80;
+      --green-bg: #112A1C;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-red: 0 8px 24px rgba(240, 40, 51, 0.25);
+    }
+
+    /* ==========================================================================
+       RESET Y BASE MÓVIL-PRIMERO
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    /* Contenedor centrado tipo app móvil en pantallas grandes */
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg);
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+    }
+
+    button, a {
+      font-family: inherit;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-active {
+      animation: viewFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ==========================================================================
+       CABECERA STICKY (MENÚ Y FICHAS)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 44px;
+    }
+
+    .topbar-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 0 6px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .topbar-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .nav-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      height: 40px;
+      min-width: 40px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
+      background-color: var(--border);
+    }
+
+    /* ==========================================================================
+       PANTALLA 1: PORTADA (CRUZ ROJA ESPAÑOLA)
+       ========================================================================== */
+    .cover-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(0, 0, 0, 0.16) 0%, transparent 42%),
+        linear-gradient(155deg, #E30613 0%, #C6000D 52%, #9E000A 100%);
+    }
+
+    /* Patrón geométrico sutil en SVG de fondo */
+    .cover-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .cover-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cover-org-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .cover-theme-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cover-theme-btn:active {
+      transform: scale(0.94);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .cover-hero {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin: auto 0;
+      padding: 20px 0;
+    }
+
+    .emblem-wrap {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26), 0 0 0 8px rgba(255, 255, 255, 0.16);
+    }
+
+    .cover-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .cover-subtitle {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-cover-primary {
+      width: 100%;
+      background-color: #FFFFFF;
+      color: #C6000D;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 17px 20px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-cover-primary:active {
+      transform: scale(0.98);
+      background-color: #F4F6F8;
+    }
+
+    .btn-cover-112 {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.26);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius-md);
+      padding: 15px 20px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-cover-112:active {
+      transform: scale(0.98);
+      background-color: rgba(0, 0, 0, 0.42);
+    }
+
+    .cover-footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+      padding-top: 12px;
+    }
+
+    /* ==========================================================================
+       PANTALLA 2: MENÚ PRINCIPAL DE PROTOCOLOS
+       ========================================================================== */
+    .content-pad {
+      padding: 16px 14px 104px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px 0 44px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.14);
+    }
+
+    .grid-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin: 4px 2px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .protocol-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 10px;
+      min-height: 138px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .protocol-card:active {
+      transform: scale(0.96);
+      border-color: var(--red);
+    }
+
+    .protocol-card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background-color: var(--red-soft);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .protocol-card.featured {
+      border-color: var(--red-border);
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--surface) 60%);
+    }
+
+    .protocol-card.featured .protocol-card-icon {
+      background-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .protocol-card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.24;
+    }
+
+    .protocol-card-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: auto;
+    }
+
+    .protocol-card.featured .protocol-card-tag {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 16px;
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       PANTALLA 3: FICHA DETALLADA DEL PROTOCOLO
+       ========================================================================== */
+    .detail-hero {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .detail-hero-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background-color: var(--red);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-red);
+    }
+
+    .detail-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .detail-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .call112-banner {
+      background-color: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.4;
+    }
+
+    .call112-banner strong {
+      color: var(--red);
+    }
+
+    /* ==========================================================================
+       METRÓNOMO RCP INTERACTIVO (110 LPM + CRONÓMETRO)
+       ========================================================================== */
+    .metronome-box {
+      background: linear-gradient(155deg, var(--surface) 0%, var(--red-soft) 100%);
+      border: 2px solid var(--red);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .metro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .metro-heading {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .metro-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .metro-timer-pill {
+      background-color: var(--surface);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-weight: 800;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pulse-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0 14px;
+    }
+
+    .pulse-orb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      border: 4px solid var(--red-border);
+      color: var(--red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      transition: transform 0.08s ease, background-color 0.08s ease, box-shadow 0.08s ease, color 0.08s ease;
+    }
+
+    .pulse-orb .bpm-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .pulse-orb .bpm-txt {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .pulse-orb.beat {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+      transform: scale(1.16);
+      box-shadow: 0 0 0 10px rgba(227, 6, 19, 0.22);
+    }
+
+    .metro-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .metro-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease;
+    }
+
+    .metro-btn:active {
+      transform: scale(0.97);
+    }
+
+    .metro-btn-start {
+      background-color: var(--red);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-red);
+    }
+
+    .metro-btn-stop {
+      background-color: var(--text);
+      color: var(--bg);
+    }
+
+    .metro-btn-reset {
+      flex: 0 0 auto;
+      padding: 0 14px;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .metro-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* ==========================================================================
+       PASOS NUMERADOS Y RECUADRO QUÉ NO HACER
+       ========================================================================== */
+    .section-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading svg {
+      color: var(--red);
+    }
+
+    .steps-list {
+      list-style: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .steps-list li {
+      position: relative;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 12px 12px 46px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .steps-list li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 11px;
+      top: 12px;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background-color: var(--red);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dont-card {
+      background-color: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-left: 5px solid var(--amber);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .dont-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--amber-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dont-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dont-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.92rem;
+      line-height: 1.42;
+      color: var(--text);
+    }
+
+    .dont-list li::before {
+      content: "✕";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    /* ==========================================================================
+       BARRA INFERIOR FIJA 112 (STICKY BOTTOM BAR)
+       ========================================================================== */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 72%, rgba(244, 246, 248, 0));
+      z-index: 90;
+    }
+
+    body.dark .bottom-bar {
+      background: linear-gradient(to top, var(--bg) 72%, rgba(14, 17, 22, 0));
+    }
+
+    .btn-112-sticky {
+      width: 100%;
+      height: 54px;
+      background: linear-gradient(180deg, #E30613 0%, #B0000D 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: var(--shadow-red);
+      transition: transform 0.1s ease;
+    }
+
+    .btn-112-sticky:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ===================================================================
+         PANTALLA 1: PORTADA (CRUZ ROJA ESPAÑOLA)
+         =================================================================== -->
+    <main id="coverView" class="cover-view view-active">
+      <div class="cover-pattern" aria-hidden="true"></div>
+
+      <div class="cover-top">
+        <div class="cover-org-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="5" fill="#FFFFFF"/>
+            <path d="M10 4.5h4v5.5h5.5v4H14v5.5h-4V14H4.5v-4H10V4.5z" fill="#E30613"/>
+          </svg>
+          <span>Cruz Roja Española · Primeros Auxilios</span>
+        </div>
+        <button id="themeBtnCover" class="cover-theme-btn" type="button" aria-label="Cambiar modo oscuro">
+          <span class="theme-icon"></span>
+        </button>
+      </div>
+
+      <section class="cover-hero">
+        <div class="emblem-wrap" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 24 24">
+            <path d="M9.5 2.5h5v7h7v5h-7v7h-5v-7h-7v-5h7v-7z" fill="#E30613"/>
+          </svg>
+        </div>
+
+        <h1 class="cover-title">Guía de Primeros Auxilios</h1>
+        <p class="cover-subtitle">Consulta rápida offline · Protocolos de actuación</p>
+
+        <div class="offline-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Disponible sin conexión</span>
+        </div>
+
+        <div class="cover-actions">
+          <button id="enterGuideBtn" class="btn-cover-primary" type="button">
+            <span>ACCEDER A LA GUÍA</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <a href="tel:112" class="btn-cover-112">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>LLAMAR AL 112</span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="cover-footer">
+        Basado en protocolos de actuación en Primeros Auxilios
+      </footer>
+    </main>
+
+    <!-- ===================================================================
+         CABECERA FIJA (PARA MENÚ Y FICHAS)
+         =================================================================== -->
+    <header id="topbar" class="topbar hidden">
+      <div class="topbar-left">
+        <button id="backBtn" class="nav-btn" type="button" aria-label="Volver">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span id="backBtnLabel">Inicio</span>
+        </button>
+      </div>
+
+      <div class="topbar-center">
+        <div class="topbar-brand">
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.5 2.5h5v7h7v5h-7v7h-5v-7h-7v-5h7v-7z" fill="currentColor"/>
+          </svg>
+          <span>Cruz Roja Española</span>
+        </div>
+        <div id="topbarTitle" class="topbar-title">Protocolos</div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="themeBtnHeader" class="nav-btn" type="button" aria-label="Cambiar modo oscuro">
+          <span class="theme-icon"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         PANTALLA 2: MENÚ PRINCIPAL DE PROTOCOLOS
+         =================================================================== -->
+    <section id="menuView" class="content-pad hidden">
+      <div class="search-wrap">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Buscar (rcp, infarto, quemadura, sangre...)" autocomplete="off">
+      </div>
+
+      <div class="grid-label">
+        <span>Selecciona una situación</span>
+        <span id="resultCount">10 protocolos</span>
+      </div>
+
+      <div id="protocolGrid" class="protocol-grid"></div>
+    </section>
+
+    <!-- ===================================================================
+         PANTALLA 3: FICHA DETALLADA DEL PROTOCOLO
+         =================================================================== -->
+    <section id="detailView" class="content-pad hidden">
+      <div id="detailContent"></div>
+    </section>
+
+    <!-- ===================================================================
+         BARRA INFERIOR FIJA 112
+         =================================================================== -->
+    <div id="bottomBar" class="bottom-bar hidden">
+      <a href="tel:112" class="btn-112-sticky">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span>LLAMAR AL 112 (Emergencias)</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    /* =====================================================================
+       BASE DE DATOS OFFLINE DE PROTOCOLOS (10 CAMPOS HABITUALES EN PPAA)
+       ===================================================================== */
+    const PROTOCOLS = [
+      {
+        id: 'pas',
+        title: 'Conducta PAS',
+        subtitle: 'Proteger, Avisar y Socorrer',
+        tag: 'Proteger · Avisar · Socorrer',
+        keywords: 'pas proteger avisar socorrer accidente trafico seguridad inicio protocolo emergencia',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`,
+        callWhen: 'Llama al <strong>112</strong> siempre que haya víctimas graves, riesgo para las personas o dudas sobre la gravedad del incidente.',
+        steps: [
+          '<strong>P — PROTEGER:</strong> Asegúrate de que el lugar es seguro para ti, para la víctima y para los demás. Señaliza el accidente, corta el peligro (electricidad, tráfico, gas) o espera ayuda si el riesgo es extremo.',
+          '<strong>A — AVISAR:</strong> Llama al <strong>112</strong> indicando con calma: <em>dónde</em> ocurre (ubicación exacta), <em>qué</em> ha pasado, <em>cuántas</em> personas están heridas y <em>en qué estado</em> se encuentran (consciencia y respiración).',
+          '<strong>S — SOCORRER:</strong> Una vez protegida la escena y activado el 112, atiende a la víctima priorizando el peligro vital: comprueba consciencia, respiración y controla hemorragias graves.',
+          '<strong>Acompaña y tranquiliza:</strong> Mantén la calma, habla a la víctima con voz serena y evita aglomeraciones alrededor mientras llegan los servicios de emergencia.'
+        ],
+        donts: [
+          'No te pongas nunca en peligro intentando rescatar a alguien sin asegurar la zona.',
+          'No cuelgues la llamada al 112 hasta que el operador te lo indique.',
+          'No muevas a un herido si no hay un peligro vital inmediato (incendio, explosión, atropello).'
+        ]
+      },
+      {
+        id: 'pcr',
+        title: 'PCR / SVB y DESA',
+        subtitle: 'Parada cardiorrespiratoria en adultos',
+        tag: 'Metrónomo 110 lpm',
+        featured: true,
+        hasMetronome: true,
+        keywords: 'rcp parada cardiaca infarto corazon desa desfibrilador compresiones reanimacion svb 110 30 2',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path><polyline points="4 12 8 12 10 8 13 16 15.5 12 20 12"></polyline></svg>`,
+        callWhen: 'Llama al <strong>112 inmediatamente</strong> si la víctima no responde y no respira con normalidad. Pon el móvil en altavoz y pide un <strong>DESA</strong>.',
+        steps: [
+          '<strong>Comprueba consciencia:</strong> Sacude suavemente los hombros y pregunta en voz alta: «¿Se encuentra bien?».',
+          '<strong>Abre vía aérea y valora respiración (máx. 10 s):</strong> Maniobra frente-mentón. Comprueba si respira con normalidad (los jadeos agónicos NO son respiración normal).',
+          '<strong>Avisa al 112 y pide un DESA:</strong> Si hay otra persona, envíala a por el desfibrilador más cercano mientras tú empiezas.',
+          '<strong>Inicia compresiones torácicas:</strong> Talón de la mano en el centro del pecho. Comprime <strong>5–6 cm</strong> de profundidad a un ritmo de <strong>100–120 lpm</strong> dejando reexpandir el pecho por completo.',
+          '<strong>Ventilaciones (si estás formado):</strong> Alterna <strong>30 compresiones y 2 ventilaciones</strong>. Si no tienes formación o barrera, realiza <strong>compresiones continuas</strong>.',
+          '<strong>Conecta el DESA en cuanto llegue:</strong> Enciéndelo, pega los parches siguiendo los dibujos y obedece las instrucciones de voz.'
+        ],
+        donts: [
+          'No interrumpas las compresiones más de 10 segundos.',
+          'No dejes apoyado el peso sobre el tórax entre compresión y compresión.',
+          'No toques a la víctima mientras el DESA analiza el ritmo o administra la descarga.'
+        ]
+      },
+      {
+        id: 'ovace',
+        title: 'Atragantamiento',
+        subtitle: 'Obstrucción de vía aérea (OVACE)',
+        tag: '5 golpes + 5 compresiones',
+        keywords: 'atragantamiento ovace heimlich asfixia ahogo comida tos obstruccion',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="3"></circle><path d="M12 9.5v11.5"></path><path d="M7.5 14.5c-2 1-3 3-3 6"></path><path d="M16.5 14.5c2 1 3 3 3 6"></path><path d="M8.5 12l3.5 2 3.5-2"></path></svg>`,
+        callWhen: 'Llama al <strong>112</strong> si la persona no puede toser ni respirar, tras varios ciclos sin éxito o si pierde la consciencia.',
+        steps: [
+          '<strong>Obstrucción leve (tos eficaz):</strong> Si puede hablar, toser con fuerza o respirar, <strong>anímalo a seguir tosiendo</strong> y vigila sin golpear.',
+          '<strong>Obstrucción grave — 5 golpes en la espalda:</strong> Colócate a un lado y detrás, inclina a la víctima hacia adelante y da <strong>5 golpes firmes entre los omóplatos</strong>.',
+          '<strong>5 compresiones abdominales (Heimlich):</strong> Si no expulsa el objeto, rodea su cintura desde atrás, sitúa el puño sobre el ombligo (bajo el esternón) y presiona hacia adentro y hacia arriba.',
+          '<strong>Alterna 5 + 5:</strong> Repite ciclos de 5 golpes y 5 compresiones hasta que expulse el objeto o pierda el conocimiento.',
+          '<strong>Si queda inconsciente:</strong> Acuéstala con cuidado en el suelo, <strong>llama al 112</strong> e inicia inmediatamente la <strong>RCP (30:2)</strong>.'
+        ],
+        donts: [
+          'No des golpes ni compresiones mientras la víctima siga tosiendo eficazmente.',
+          'No metas los dedos a ciegas en la boca para buscar el objeto.',
+          'No hagas compresiones abdominales en embarazadas avanzadas ni lactantes (usa compresiones torácicas).',
+          'No le des agua ni comida.'
+        ]
+      },
+      {
+        id: 'hemorragias',
+        title: 'Hemorragias y Heridas',
+        subtitle: 'Control de sangrado y cura básica',
+        tag: 'Presión directa',
+        keywords: 'sangre hemorragia herida corte torniquete gasa nariz epistaxis amputacion',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>`,
+        callWhen: 'Llama al <strong>112</strong> ante sangrado abundante que no cesa, herida profunda, objeto clavado, hemorragia interna o signos de shock (palidez, sudor frío, mareo).',
+        steps: [
+          '<strong>Protégete:</strong> Ponte guantes desechables o utiliza una barrera limpia antes de tocar la sangre.',
+          '<strong>Presión directa y firme:</strong> Cubre la herida con gasas o paño limpio y presiona con fuerza constante al menos <strong>10 minutos</strong>.',
+          '<strong>Si se empapa, añade encima:</strong> Coloca nuevas gasas sobre las anteriores sin retirar la primera.',
+          '<strong>Torniquete (solo extremidad y sangrado masivo):</strong> Si la sangre sale a chorro o no se controla con presión directa, colócalo 5–7 cm por encima de la herida, aprieta hasta cortar el sangrado y <strong>anota la hora</strong>.',
+          '<strong>Sangrado nasal:</strong> Inclina la cabeza ligeramente <strong>hacia adelante</strong> y pinza la parte blanda de la nariz 10 minutos.'
+        ],
+        donts: [
+          'No retires objetos clavados (cuchillos, cristales, metales); fíjalos alrededor.',
+          'No quites la primera gasa empapada de sangre.',
+          'No aflojes ni retires un torniquete una vez colocado.',
+          'No eches alcohol, café ni remedios caseros sobre heridas abiertas.'
+        ]
+      },
+      {
+        id: 'quemaduras',
+        title: 'Quemaduras',
+        subtitle: 'Térmicas, químicas o eléctricas',
+        tag: 'Enfriar con agua',
+        keywords: 'quemadura fuego agua caliente ampolla sol aceite quimico electrica escaldadura',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>`,
+        callWhen: 'Llama al <strong>112</strong> si la quemadura es extensa, profunda, eléctrica, química, o afecta a cara, manos, pies, articulaciones, genitales o vía aérea.',
+        steps: [
+          '<strong>Elimina el origen:</strong> Apaga la llama, retira productos químicos o <strong>corta la corriente eléctrica</strong> antes de tocar a la persona.',
+          '<strong>Enfría con agua fresca corriente:</strong> Mantén la zona bajo el grifo (agua fresca, no helada) durante <strong>15–20 minutos</strong>.',
+          '<strong>Retira anillos y relojes:</strong> Quita objetos que puedan apretar si la zona se inflama y ropa que <em>no</em> esté pegada.',
+          '<strong>Cubre sin apretar:</strong> Protege con gasas estériles húmedas o un paño limpio que no suelte pelusa.'
+        ],
+        donts: [
+          'No pinches ni revientes las ampollas.',
+          'No apliques hielo directo, pasta de dientes, mantequilla, aceite ni cremas caseras.',
+          'No arranques la ropa que haya quedado adherida a la piel.',
+          'No toques a una víctima de electrocución sin cortar antes la corriente.'
+        ]
+      },
+      {
+        id: 'traumatismos',
+        title: 'Traumatismos y Fracturas',
+        subtitle: 'Golpes, esguinces y sospecha medular',
+        tag: 'Inmovilizar en bloque',
+        keywords: 'fractura hueso golpe caida cabeza cuello columna esguince luxacion traumatismo',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"></path></svg>`,
+        callWhen: 'Llama al <strong>112</strong> ante golpe fuerte en cabeza/cuello/espalda, deformidad evidente, fractura abierta, dolor intenso o imposibilidad de mover la extremidad.',
+        steps: [
+          '<strong>Sospecha lesión medular:</strong> Tras caídas de altura, accidentes de tráfico o golpes en cabeza/cuello, <strong>no muevas</strong> a la víctima.',
+          '<strong>Inmoviliza tal como está:</strong> Sujeta la zona afectada con suavidad evitando movimientos bruscos hasta que lleguen los sanitarios.',
+          '<strong>Frío local indirecto:</strong> En golpes o esguinces cerrados, aplica hielo envuelto en un paño durante 15 minutos.',
+          '<strong>Fractura abierta:</strong> Cubre suavemente con gasas estériles y controla el sangrado alrededor sin presionar el hueso.'
+        ],
+        donts: [
+          'No intentes recolocar, enderezar ni tirar de un hueso fracturado o luxado.',
+          'No quites el casco a un motorista accidentado si no eres personal entrenado.',
+          'No des comida, bebida ni analgésicos por si requiere intervención quirúrgica.'
+        ]
+      },
+      {
+        id: 'sincope',
+        title: 'Pérdida de consciencia',
+        subtitle: 'Síncope, lipotimia y desmayo',
+        tag: 'Posición Lateral (PLS)',
+        keywords: 'desmayo sincope lipotimia mareo inconsciente pls posicion lateral seguridad',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 15s1.5-2 4-2 4 2 4 2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`,
+        callWhen: 'Llama al <strong>112</strong> si no recupera la consciencia en pocos segundos, si respira mal, si es mayor/embarazada/diabética o si hubo golpe al caer.',
+        steps: [
+          '<strong>Valora consciencia y respiración:</strong> Si responde pero está muy mareada, túmbala boca arriba y <strong>eleva las piernas unos 30 cm</strong> (si no hay golpe previo).',
+          '<strong>Si está inconsciente pero respira normal:</strong> Colócala en <strong>Posición Lateral de Seguridad (PLS)</strong> para mantener libre la vía aérea.',
+          '<strong>Ventila y afloja ropa:</strong> Retira curiosos, afloja cinturón o cuello de camisa y asegura aire fresco.',
+          '<strong>Vigila hasta su recuperación:</strong> Comprueba periódicamente que sigue respirando con normalidad. Si deja de respirar, inicia <strong>RCP</strong>.'
+        ],
+        donts: [
+          'No le des agua, café ni alimentos hasta que esté totalmente despierta y sentada.',
+          'No le des bofetadas ni la zarandees para despertarla.',
+          'No la levantes bruscamente en cuanto abra los ojos (puede volver a caerse).'
+        ]
+      },
+      {
+        id: 'convulsiones',
+        title: 'Convulsiones',
+        subtitle: 'Crisis epilépticas y sacudidas',
+        tag: 'Proteger y cronometrar',
+        keywords: 'convulsion epilepsia temblores ataque espasmos cabeza crisis',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+        callWhen: 'Llama al <strong>112</strong> si la crisis dura más de <strong>5 minutos</strong>, se repite, es la primera vez, hay lesión, embarazo o no recupera consciencia tras terminar.',
+        steps: [
+          '<strong>Protege la cabeza y despeja:</strong> Aparta objetos duros cercanos y coloca algo blando (chaqueta, cojín) bajo la cabeza.',
+          '<strong>Controla el tiempo:</strong> Mira el reloj para anotar cuánto dura la convulsión (dato clave para el 112).',
+          '<strong>Afloja ropa apretada:</strong> Desabrocha cuello de camisa o pañuelos para facilitar la respiración.',
+          '<strong>Al terminar las sacudidas:</strong> Coloca a la persona en <strong>Posición Lateral de Seguridad (PLS)</strong> y acompáñala con calma hasta que se oriente.'
+        ],
+        donts: [
+          'No sujetes ni inmovilices con fuerza a la persona durante la crisis.',
+          'No metas NADA en la boca (ni dedos, ni pañuelos, ni cucharas: no se traga la lengua).',
+          'No le des agua ni medicación hasta que esté completamente consciente.'
+        ]
+      },
+      {
+        id: 'intoxicaciones',
+        title: 'Intoxicaciones',
+        subtitle: 'Ingesta, inhalación o contacto tóxico',
+        tag: 'Guardar envase · No vomitar',
+        keywords: 'intoxicacion veneno lejia pastillas farmacos droga gas monoxido quimico toxico',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
+        callWhen: 'Llama al <strong>112</strong> inmediatamente o al Instituto Nacional de Toxicología (<strong>915 620 420</strong>) con el envase del producto en la mano.',
+        steps: [
+          '<strong>Seguridad primero:</strong> Si es un gas o humo, ventila o espera a los bomberos antes de entrar en un espacio cerrado.',
+          '<strong>Recoge la información:</strong> Guarda el envase, indica sustancia, cantidad aproximada, hora y edad/peso de la víctima.',
+          '<strong>Si afecta a piel u ojos:</strong> Lava con agua abundante y continua durante <strong>15–20 minutos</strong>.',
+          '<strong>Vigila constantes:</strong> Si está inconsciente pero respira, ponla en PLS. Si no respira, inicia <strong>RCP</strong>.'
+        ],
+        donts: [
+          'No provoques el vómito bajo ningún concepto (riesgo grave de quemaduras y aspiración).',
+          'No des leche, aceite ni remedios caseros para «neutralizar» el producto.',
+          'No tires el envase ni la etiqueta del producto ingerido.'
+        ]
+      },
+      {
+        id: 'picaduras',
+        title: 'Picaduras y Mordeduras',
+        subtitle: 'Insectos, medusas, perros y serpientes',
+        tag: 'Frío local · Anafilaxia',
+        keywords: 'picadura avispa abeja medusa mordedura perro serpiente vibora alergia anafilaxia',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01"></path><path d="M15 10h.01"></path><path d="M12 14v3"></path></svg>`,
+        callWhen: 'Llama al <strong>112</strong> si hay signos de <strong>anafilaxia</strong> (dificultad al respirar, hinchazón de labios/lengua/cara, mareo), mordedura de serpiente o herida profunda de animal.',
+        steps: [
+          '<strong>Avispa o abeja:</strong> Si hay aguijón, retíralo raspando con cuidado (con tarjeta o uña, sin apretar). Lava y aplica <strong>frío local</strong>.',
+          '<strong>Mordedura de animal (perro, gato):</strong> Lava con agua abundante y jabón durante 10 minutos, controla el sangrado y acude a valoración sanitaria.',
+          '<strong>Picadura de medusa:</strong> Retira restos con pinzas (sin frotar), lava con <strong>agua de mar</strong> (no dulce) y aplica frío envuelto en un paño.',
+          '<strong>Mordedura de serpiente:</strong> Tranquiliza a la víctima, inmoviliza la extremidad en reposo a la altura del corazón y acude a urgencias / 112.'
+        ],
+        donts: [
+          'No hagas cortes, ni succiones veneno, ni apliques torniquetes en mordeduras de serpiente.',
+          'No apliques agua dulce ni frotes la piel en picaduras de medusa.',
+          'No aprietes el aguijón con pinzas si puedes romper el saco de veneno.'
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       REFERENCIAS DEL DOM Y ESTADO GLOBAL
+       ===================================================================== */
+    const coverView = document.getElementById('coverView');
+    const menuView = document.getElementById('menuView');
+    const detailView = document.getElementById('detailView');
+    const topbar = document.getElementById('topbar');
+    const bottomBar = document.getElementById('bottomBar');
+    const topbarTitle = document.getElementById('topbarTitle');
+    const backBtn = document.getElementById('backBtn');
+    const backBtnLabel = document.getElementById('backBtnLabel');
+    const enterGuideBtn = document.getElementById('enterGuideBtn');
+    const searchInput = document.getElementById('searchInput');
+    const protocolGrid = document.getElementById('protocolGrid');
+    const resultCount = document.getElementById('resultCount');
+    const detailContent = document.getElementById('detailContent');
+    const themeBtnCover = document.getElementById('themeBtnCover');
+    const themeBtnHeader = document.getElementById('themeBtnHeader');
+
+    let currentView = 'cover';
+    let metroInterval = null;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let audioCtx = null;
+
+    /* =====================================================================
+       MODO OSCURO (SOL / LUNA) CON MEMORIA LOCAL
+       ===================================================================== */
+    const SUN_SVG = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const MOON_SVG = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      document.querySelectorAll('.theme-icon').forEach(el => {
+        el.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      });
+      try {
+        localStorage.setItem('cre_ppaa_dark', isDark ? '1' : '0');
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      applyTheme(!document.body.classList.contains('dark'));
+    }
+
+    themeBtnCover.addEventListener('click', toggleTheme);
+    themeBtnHeader.addEventListener('click', toggleTheme);
+
+    /* =====================================================================
+       NAVEGACIÓN ENTRE VISTAS CON TRANSICIÓN SUAVE
+       ===================================================================== */
+    function setActiveAnimation(el) {
+      el.classList.remove('view-active');
+      void el.offsetWidth;
+      el.classList.add('view-active');
+    }
+
+    function showView(view) {
+      stopMetronome();
+      currentView = view;
+
+      coverView.classList.toggle('hidden', view !== 'cover');
+      menuView.classList.toggle('hidden', view !== 'menu');
+      detailView.classList.toggle('hidden', view !== 'detail');
+
+      topbar.classList.toggle('hidden', view === 'cover');
+      bottomBar.classList.toggle('hidden', view === 'cover');
+
+      if (view === 'cover') {
+        setActiveAnimation(coverView);
+      } else if (view === 'menu') {
+        topbarTitle.textContent = 'Protocolos';
+        backBtnLabel.textContent = 'Inicio';
+        setActiveAnimation(menuView);
+      } else if (view === 'detail') {
+        backBtnLabel.textContent = 'Volver';
+        setActiveAnimation(detailView);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    enterGuideBtn.addEventListener('click', () => showView('menu'));
+
+    backBtn.addEventListener('click', () => {
+      if (currentView === 'detail') {
+        showView('menu');
+      } else {
+        showView('cover');
+      }
+    });
+
+    /* =====================================================================
+       RENDERIZADO DEL MENÚ Y BUSCADOR INSTANTÁNEO
+       ===================================================================== */
+    function normalizeText(str) {
+      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function renderGrid(query = '') {
+      const q = normalizeText(query.trim());
+      const items = PROTOCOLS.filter(p => {
+        if (!q) return true;
+        const text = normalizeText(p.title + ' ' + p.subtitle + ' ' + p.tag + ' ' + p.keywords);
+        return text.includes(q);
+      });
+
+      resultCount.textContent = items.length === 1 ? '1 protocolo' : `${items.length} protocolos`;
+
+      if (items.length === 0) {
+        protocolGrid.innerHTML = `<div class="empty-state">No hay resultados para «<strong>${query}</strong>». Prueba con: <em>rcp, infarto, quemadura, sangre, desmayo</em>.</div>`;
+        return;
+      }
+
+      protocolGrid.innerHTML = items.map(p => `
+        <button type="button" class="protocol-card ${p.featured ? 'featured' : ''}" onclick="openProtocol('${p.id}')">
+          <div class="protocol-card-icon">${p.icon}</div>
+          <div class="protocol-card-title">${p.title}</div>
+          <div class="protocol-card-tag">${p.tag}</div>
+        </button>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', e => renderGrid(e.target.value));
+
+    /* =====================================================================
+       RENDERIZADO DE LA FICHA DE DETALLE
+       ===================================================================== */
+    window.openProtocol = function(id) {
+      const p = PROTOCOLS.find(item => item.id === id);
+      if (!p) return;
+
+      topbarTitle.textContent = p.title;
+      elapsedSeconds = 0;
+
+      const metronomeHtml = p.hasMetronome ? `
+        <div class="metronome-box">
+          <div class="metro-top">
+            <div>
+              <div class="metro-heading">Metrónomo de RCP</div>
+              <div class="metro-sub">Ritmo constante · 110 compresiones/min</div>
+            </div>
+            <div class="metro-timer-pill" aria-label="Tiempo transcurrido">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span id="metroTimer">00:00</span>
+            </div>
+          </div>
+
+          <div class="pulse-stage">
+            <div id="pulseOrb" class="pulse-orb">
+              <span class="bpm-num">110</span>
+              <span class="bpm-txt">LPM</span>
+            </div>
+          </div>
+
+          <div class="metro-actions">
+            <button id="metroStartBtn" class="metro-btn metro-btn-start" type="button" onclick="startMetronome()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>Iniciar RCP</span>
+            </button>
+            <button id="metroStopBtn" class="metro-btn metro-btn-stop hidden" type="button" onclick="stopMetronome()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+              <span>Detener</span>
+            </button>
+            <button class="metro-btn metro-btn-reset" type="button" onclick="resetMetronome()" aria-label="Reiniciar contador">
+              00:00
+            </button>
+          </div>
+
+          <div class="metro-hint">Audio generado localmente en el dispositivo (100% offline).</div>
+        </div>
+      ` : '';
+
+      detailContent.innerHTML = `
+        <div class="detail-hero">
+          <div class="detail-hero-top">
+            <div class="detail-hero-icon">${p.icon}</div>
+            <div>
+              <h2 class="detail-title">${p.title}</h2>
+              <p class="detail-subtitle">${p.subtitle}</p>
+            </div>
+          </div>
+          <div class="call112-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E30613" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <div>${p.callWhen}</div>
+          </div>
+        </div>
+
+        ${metronomeHtml}
+
+        <div class="section-card">
+          <h3 class="section-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            Pasos de actuación
+          </h3>
+          <ol class="steps-list">
+            ${p.steps.map(s => `<li>${s}</li>`).join('')}
+          </ol>
+        </div>
+
+        <div class="dont-card">
+          <h3 class="dont-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Qué NO hacer
+          </h3>
+          <ul class="dont-list">
+            ${p.donts.map(d => `<li>${d}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      showView('detail');
+    };
+
+    /* =====================================================================
+       METRÓNOMO RCP (110 LPM) + CRONÓMETRO (WEB AUDIO API OFFLINE)
+       ===================================================================== */
+    function formatTime(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('metroTimer');
+      if (el) el.textContent = formatTime(elapsedSeconds);
+    }
+
+    function playBeep() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(920, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.085);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    function triggerBeat() {
+      playBeep();
+      const orb = document.getElementById('pulseOrb');
+      if (orb) {
+        orb.classList.add('beat');
+        setTimeout(() => orb.classList.remove('beat'), 140);
+      }
+    }
+
+    window.startMetronome = function() {
+      stopMetronome();
+      const intervalMs = Math.round(60000 / 110); // ~545 ms exactos para 110 lpm
+      const startBtn = document.getElementById('metroStartBtn');
+      const stopBtn = document.getElementById('metroStopBtn');
+      if (startBtn) startBtn.classList.add('hidden');
+      if (stopBtn) stopBtn.classList.remove('hidden');
+
+      triggerBeat();
+      metroInterval = setInterval(triggerBeat, intervalMs);
+      timerInterval = setInterval(() => {
+        elapsedSeconds += 1;
+        updateTimerUI();
+      }, 1000);
+    };
+
+    window.stopMetronome = function() {
+      if (metroInterval) {
+        clearInterval(metroInterval);
+        metroInterval = null;
+      }
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      const startBtn = document.getElementById('metroStartBtn');
+      const stopBtn = document.getElementById('metroStopBtn');
+      if (startBtn) startBtn.classList.remove('hidden');
+      if (stopBtn) stopBtn.classList.add('hidden');
+    };
+
+    window.resetMetronome = function() {
+      elapsedSeconds = 0;
+      updateTimerUI();
+    };
+
+    /* =====================================================================
+       INICIALIZACIÓN
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedDark = false;
+      try {
+        savedDark = localStorage.getItem('cre_ppaa_dark') === '1';
+      } catch (e) {}
+      applyTheme(savedDark);
+      renderGrid();
+    });
+  </script>
+</body>
+</html>
