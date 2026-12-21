@@ -1,72 +1,46 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#E30613">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="PPAA Cruz Roja">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E30613" />
   <title>Guía de Primeros Auxilios — Cruz Roja Española</title>
   <style>
-    /* ==========================================================================
-       SISTEMA DE DISEÑO — CRUZ ROJA ESPAÑOLA (100% OFFLINE, CERO DEPENDENCIAS)
-       ========================================================================== */
     :root {
-      --red: #E30613;
-      --red-dark: #B0000D;
-      --red-deeper: #8C000A;
-      --red-soft: #FDF0F1;
-      --red-border: #F5C2C6;
-      --white: #FFFFFF;
+      --cr-red: #E30613;
+      --cr-red-dark: #9E000A;
+      --cr-red-deep: #7A0008;
       --bg: #F4F6F8;
       --surface: #FFFFFF;
-      --surface-alt: #F8FAFC;
-      --border: #E2E6EA;
-      --text: #1A1D20;
-      --text-muted: #5A626A;
-      --amber: #F59E0B;
-      --amber-dark: #B45309;
-      --amber-bg: #FFFBEB;
-      --amber-border: #FCD34D;
-      --green: #15803D;
-      --green-bg: #DCFCE7;
-      --shadow-sm: 0 2px 6px rgba(26, 29, 32, 0.05);
-      --shadow-md: 0 6px 18px rgba(26, 29, 32, 0.08);
-      --shadow-red: 0 8px 22px rgba(227, 6, 19, 0.28);
-      --radius-lg: 20px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-      --header-h: 62px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --surface-2: #F9FAFB;
+      --text: #111827;
+      --text-muted: #4B5563;
+      --border: #E5E7EB;
+      --amber-bg: #FEF3C7;
+      --amber-border: #F59E0B;
+      --amber-text: #92400E;
+      --green-bg: #ECFDF5;
+      --green-border: #10B981;
+      --green-text: #065F46;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
     }
 
     body.dark {
-      --red: #F02833;
-      --red-dark: #C8101C;
-      --red-deeper: #7A0008;
-      --red-soft: #2E1517;
-      --red-border: #5C2529;
-      --bg: #0E1116;
-      --surface: #171C24;
-      --surface-alt: #1E242E;
-      --border: #2A323F;
-      --text: #F2F4F7;
-      --text-muted: #A1AAB7;
-      --amber: #FBBF24;
-      --amber-dark: #FDE68A;
-      --amber-bg: #261E0D;
-      --amber-border: #6B4D10;
-      --green: #4ADE80;
-      --green-bg: #112A1C;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --shadow-red: 0 8px 24px rgba(240, 40, 51, 0.25);
+      --bg: #0F1115;
+      --surface: #1A1D24;
+      --surface-2: #22262F;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border: #2E3440;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: #F59E0B;
+      --amber-text: #FCD34D;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: #10B981;
+      --green-text: #6EE7B7;
     }
 
-    /* ==========================================================================
-       RESET Y BASE MÓVIL-PRIMERO
-       ========================================================================== */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -74,1454 +48,1335 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      min-height: 100%;
-      font-family: var(--font-sans);
-      background-color: var(--bg);
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      min-height: 100vh;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    /* Contenedor centrado tipo app móvil en pantallas grandes */
-    .app-shell {
-      width: 100%;
-      max-width: 540px;
+    .screen {
+      display: none;
       min-height: 100vh;
-      margin: 0 auto;
-      background-color: var(--bg);
-      position: relative;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
-    }
-
-    button, a {
-      font-family: inherit;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @keyframes viewFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .view-active {
-      animation: viewFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* ==========================================================================
-       CABECERA STICKY (MENÚ Y FICHAS)
-       ========================================================================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--header-h);
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      z-index: 100;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .topbar-left, .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 44px;
-    }
-
-    .topbar-center {
-      display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-      padding: 0 6px;
     }
-
-    .topbar-brand {
+    .screen.active {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--red);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      line-height: 1.1;
     }
 
-    .topbar-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    .nav-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      height: 40px;
-      min-width: 40px;
-      padding: 0 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, background-color 0.15s ease;
-    }
-
-    .nav-btn:active {
-      transform: scale(0.95);
-      background-color: var(--border);
-    }
-
-    /* ==========================================================================
-       PANTALLA 1: PORTADA (CRUZ ROJA ESPAÑOLA)
-       ========================================================================== */
-    .cover-view {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
-      color: var(--white);
+    /* ===== PORTADA ===== */
+    #screen-cover {
+      background: radial-gradient(circle at 50% 35%, #E30613 0%, #B8000C 58%, #7F0008 100%);
+      color: #FFFFFF;
       position: relative;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(0, 0, 0, 0.16) 0%, transparent 42%),
-        linear-gradient(155deg, #E30613 0%, #C6000D 52%, #9E000A 100%);
+      height: 100dvh;
+      max-height: 100dvh;
+      padding: 16px 18px 18px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
     }
 
-    /* Patrón geométrico sutil en SVG de fondo */
-    .cover-pattern {
+    .cover-waves {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.08;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
-      background-size: 36px 36px;
+      opacity: 0.16;
+      z-index: 0;
+    }
+
+    .island-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .island-img {
+      width: 92%;
+      height: auto;
+      max-width: 92%;
+      max-height: 82%;
+      object-fit: contain;
+      opacity: 0.42;
+      transform: scale(1);
+      filter: drop-shadow(0 0 14px rgba(255,255,255,0.45)) drop-shadow(0 0 32px rgba(255,255,255,0.2));
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .cover-top {
       position: relative;
       z-index: 2;
+      width: 100%;
+      max-width: 420px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
     }
 
-    .cover-org-pill {
+    .cr-badge {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 18px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    .cover-theme-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #FFFFFF;
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      cursor: pointer;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
     }
 
-    .cover-theme-btn:active {
-      transform: scale(0.94);
-      background: rgba(255, 255, 255, 0.28);
+    .cr-badge-text {
+      color: #111827;
+      font-size: 20.5px;
+      font-weight: 800;
+      line-height: 1.08;
+      white-space: nowrap;
     }
 
-    .cover-hero {
+    .offline-pill {
       position: relative;
       z-index: 2;
-      text-align: center;
-      margin: auto 0;
-      padding: 20px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.32);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
     }
 
-    .emblem-wrap {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      background: #FFFFFF;
+    .island-spacer {
+      flex: 1 1 auto;
+      min-height: 20px;
+      position: relative;
+      z-index: 2;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26), 0 0 0 8px rgba(255, 255, 255, 0.16);
+      align-items: flex-end;
+      justify-content: flex-start;
+      width: 100%;
+      max-width: 420px;
+      padding-bottom: 10px;
+    }
+
+    .cover-bottom {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
     }
 
     .cover-title {
-      font-size: 2rem;
+      font-size: clamp(24px, 6.8vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.28);
+    }
+    .cover-sub {
+      font-size: 13.5px;
+      opacity: 0.94;
+      margin-top: 6px;
+    }
+    .edition-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.26);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-enter {
+      margin-top: 16px;
+      width: 100%;
+      padding: 14px 20px;
+      border: 2px solid #FFFFFF;
+      border-radius: 14px;
+      background: #D90416;
+      color: #FFFFFF;
+      font-size: 15.5px;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      line-height: 1.15;
-      margin-bottom: 10px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255,255,255,0.28), 0 6px 18px rgba(0,0,0,0.25);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-enter:active { transform: scale(0.98); background: #B8000C; }
+
+    .cover-actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      width: 100%;
     }
 
-    .cover-subtitle {
-      font-size: 1.02rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 20px;
-      line-height: 1.4;
-    }
-
-    .offline-badge {
+    .btn-112-cover, .btn-gps-cover {
+      flex: 1;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
       color: #FFFFFF;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
+      text-decoration: none;
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 30px;
-    }
-
-    .cover-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .btn-cover-primary {
-      width: 100%;
-      background-color: #FFFFFF;
-      color: #C6000D;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 17px 20px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
       cursor: pointer;
-      transition: transform 0.12s ease;
+      backdrop-filter: blur(4px);
     }
-
-    .btn-cover-primary:active {
-      transform: scale(0.98);
-      background-color: #F4F6F8;
-    }
-
-    .btn-cover-112 {
-      width: 100%;
-      background-color: rgba(0, 0, 0, 0.26);
-      color: #FFFFFF;
-      border: 2px solid rgba(255, 255, 255, 0.72);
-      border-radius: var(--radius-md);
-      padding: 15px 20px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-
-    .btn-cover-112:active {
-      transform: scale(0.98);
-      background-color: rgba(0, 0, 0, 0.42);
+    .btn-gps-cover:active, .btn-112-cover:active {
+      background: rgba(255,255,255,0.28);
     }
 
     .cover-footer {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.8);
-      padding-top: 12px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      font-size: 11px;
+      opacity: 0.9;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
 
-    /* ==========================================================================
-       PANTALLA 2: MENÚ PRINCIPAL DE PROTOCOLOS
-       ========================================================================== */
-    .content-pad {
-      padding: 16px 14px 104px;
+    .version-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+    .btn-update-link {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .search-wrap {
+    /* ===== CABECERA MENÚ / DETALLE / GPS ===== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--cr-red);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-cross {
+      width: 32px;
+      height: 32px;
+      background: #FFFFFF;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .header-sub {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ===== MENÚ ===== */
+    .menu-body {
+      flex: 1;
+      padding: 14px 14px 86px;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .search-box {
       position: relative;
       margin-bottom: 14px;
     }
-
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-box input:focus {
+      border-color: var(--cr-red);
+    }
     .search-icon {
       position: absolute;
-      left: 14px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
       pointer-events: none;
     }
 
-    .search-input {
-      width: 100%;
-      height: 48px;
-      padding: 0 16px 0 44px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text);
-      font-size: 0.98rem;
-      outline: none;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .search-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .search-input:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.14);
-    }
-
-    .grid-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin: 4px 2px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .protocol-grid {
+    .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    .protocol-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
       padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
+      align-items: center;
+      text-align: center;
       gap: 10px;
-      min-height: 138px;
-      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      position: relative;
-      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .card:active { transform: scale(0.97); }
+    .card.featured {
+      border-color: var(--cr-red);
+      background: linear-gradient(180deg, rgba(227,6,19,0.06) 0%, var(--surface) 100%);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: var(--surface-2);
+    }
+    .card.featured .card-icon {
+      background: rgba(227,6,19,0.12);
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
     }
 
-    .protocol-card:active {
-      transform: scale(0.96);
-      border-color: var(--red);
-    }
-
-    .protocol-card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background-color: var(--red-soft);
-      color: var(--red);
+    .menu-footer-meta {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-update-menu {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ===== DETALLE ===== */
+    .detail-body {
+      flex: 1;
+      padding: 16px 16px 90px;
+      max-width: 600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .detail-heading {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .alert-112 {
+      background: rgba(227,6,19,0.09);
+      border-left: 4px solid var(--cr-red);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .step-item {
+      display: flex;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cr-red);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
     }
 
-    .protocol-card.featured {
-      border-color: var(--red-border);
-      background: linear-gradient(180deg, var(--red-soft) 0%, var(--surface) 60%);
+    .dont-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--amber-text);
+      margin-bottom: 18px;
+    }
+    .dont-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .dont-box ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
     }
 
-    .protocol-card.featured .protocol-card-icon {
-      background-color: var(--red);
+    /* ===== METRÓNOMO RCP ===== */
+    .metronome-card {
+      background: var(--surface);
+      border: 2px solid var(--cr-red);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .metronome-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--cr-red);
+      letter-spacing: 0.04em;
+    }
+    .bpm-pulse {
+      width: 68px;
+      height: 68px;
+      margin: 14px auto;
+      border-radius: 50%;
+      background: rgba(227,6,19,0.14);
+      border: 3px solid var(--cr-red);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--cr-red);
+      transition: transform 0.08s ease, background 0.08s ease;
+    }
+    .bpm-pulse.beat {
+      transform: scale(1.16);
+      background: var(--cr-red);
       color: #FFFFFF;
     }
-
-    .protocol-card-title {
-      font-size: 0.96rem;
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
       font-weight: 800;
-      color: var(--text);
-      line-height: 1.24;
+      margin-bottom: 12px;
+    }
+    .btn-metro {
+      background: var(--cr-red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-metro.running {
+      background: #111827;
     }
 
-    .protocol-card-tag {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1.25;
-      margin-top: auto;
-    }
-
-    .protocol-card.featured .protocol-card-tag {
-      color: var(--red);
-      font-weight: 700;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 32px 16px;
-      background-color: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* ==========================================================================
-       PANTALLA 3: FICHA DETALLADA DEL PROTOCOLO
-       ========================================================================== */
-    .detail-hero {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+    /* ===== PANTALLA GPS ===== */
+    .gps-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
-
-    .detail-hero-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-
-    .detail-hero-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background-color: var(--red);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-red);
-    }
-
-    .detail-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .detail-subtitle {
-      font-size: 0.88rem;
+    .gps-status {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .call112-banner {
-      background-color: var(--red-soft);
-      border: 1px solid var(--red-border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      color: var(--text);
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      line-height: 1.4;
-    }
-
-    .call112-banner strong {
-      color: var(--red);
-    }
-
-    /* ==========================================================================
-       METRÓNOMO RCP INTERACTIVO (110 LPM + CRONÓMETRO)
-       ========================================================================== */
-    .metronome-box {
-      background: linear-gradient(155deg, var(--surface) 0%, var(--red-soft) 100%);
-      border: 2px solid var(--red);
-      border-radius: var(--radius-lg);
-      padding: 16px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-md);
-      text-align: center;
     }
-
-    .metro-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
+    .gps-status.ok {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
     }
-
-    .metro-heading {
-      font-size: 0.96rem;
+    .gps-status.err {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+    .coord-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .coord-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .coord-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .coord-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .gps-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .gps-meta-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
       font-weight: 800;
       color: var(--text);
-      text-align: left;
     }
-
-    .metro-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      text-align: left;
-    }
-
-    .metro-timer-pill {
-      background-color: var(--surface);
-      border: 1px solid var(--red-border);
-      color: var(--red);
-      font-weight: 800;
-      font-size: 0.95rem;
-      font-variant-numeric: tabular-nums;
-      padding: 5px 11px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pulse-stage {
+    .gps-btn-row {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 0 14px;
-    }
-
-    .pulse-orb {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background-color: var(--surface);
-      border: 4px solid var(--red-border);
-      color: var(--red);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.05;
-      transition: transform 0.08s ease, background-color 0.08s ease, box-shadow 0.08s ease, color 0.08s ease;
-    }
-
-    .pulse-orb .bpm-num {
-      font-size: 1.35rem;
-      font-weight: 900;
-    }
-
-    .pulse-orb .bpm-txt {
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-
-    .pulse-orb.beat {
-      background-color: var(--red);
-      border-color: var(--red);
-      color: #FFFFFF;
-      transform: scale(1.16);
-      box-shadow: 0 0 0 10px rgba(227, 6, 19, 0.22);
-    }
-
-    .metro-actions {
-      display: flex;
       gap: 10px;
     }
-
-    .metro-btn {
-      flex: 1;
-      height: 48px;
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
       border-radius: 12px;
       border: none;
-      font-size: 0.98rem;
+      background: var(--cr-red);
+      color: #FFFFFF;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.1s ease;
     }
-
-    .metro-btn:active {
-      transform: scale(0.97);
-    }
-
-    .metro-btn-start {
-      background-color: var(--red);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-red);
-    }
-
-    .metro-btn-stop {
-      background-color: var(--text);
-      color: var(--bg);
-    }
-
-    .metro-btn-reset {
-      flex: 0 0 auto;
-      padding: 0 14px;
-      background-color: var(--surface);
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
     }
-
-    .metro-hint {
-      font-size: 0.76rem;
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .gps-note {
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--text-muted);
-      margin-top: 10px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--cr-red);
+      padding: 12px 14px;
+      border-radius: 10px;
     }
 
-    /* ==========================================================================
-       PASOS NUMERADOS Y RECUADRO QUÉ NO HACER
-       ========================================================================== */
-    .section-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .section-heading {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .section-heading svg {
-      color: var(--red);
-    }
-
-    .steps-list {
-      list-style: none;
-      counter-reset: step;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .steps-list li {
-      position: relative;
-      background-color: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 12px 12px 46px;
-      font-size: 0.94rem;
-      line-height: 1.45;
-      color: var(--text);
-    }
-
-    .steps-list li::before {
-      counter-increment: step;
-      content: counter(step);
-      position: absolute;
-      left: 11px;
-      top: 12px;
-      width: 25px;
-      height: 25px;
-      border-radius: 50%;
-      background-color: var(--red);
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
       color: #FFFFFF;
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .dont-card {
-      background-color: var(--amber-bg);
-      border: 1.5px solid var(--amber-border);
-      border-left: 5px solid var(--amber);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .dont-heading {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--amber-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .dont-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .dont-list li {
-      position: relative;
-      padding-left: 22px;
-      font-size: 0.92rem;
-      line-height: 1.42;
-      color: var(--text);
-    }
-
-    .dont-list li::before {
-      content: "✕";
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-weight: 900;
-      color: var(--red);
-    }
-
-    /* ==========================================================================
-       BARRA INFERIOR FIJA 112 (STICKY BOTTOM BAR)
-       ========================================================================== */
+    /* ===== BARRA INFERIOR FIJA 112 ===== */
     .bottom-bar {
       position: fixed;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 540px;
-      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
-      background: linear-gradient(to top, var(--bg) 72%, rgba(244, 246, 248, 0));
-      z-index: 90;
+      left: 0;
+      right: 0;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 30;
     }
-
-    body.dark .bottom-bar {
-      background: linear-gradient(to top, var(--bg) 72%, rgba(14, 17, 22, 0));
-    }
-
-    .btn-112-sticky {
-      width: 100%;
-      height: 54px;
-      background: linear-gradient(180deg, #E30613 0%, #B0000D 100%);
-      color: #FFFFFF;
-      border-radius: 14px;
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+    .btn-112-bar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      box-shadow: var(--shadow-red);
-      transition: transform 0.1s ease;
+      gap: 8px;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--cr-red);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 14px rgba(227,6,19,0.35);
     }
-
-    .btn-112-sticky:active {
-      transform: scale(0.98);
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
 
-    <!-- ===================================================================
-         PANTALLA 1: PORTADA (CRUZ ROJA ESPAÑOLA)
-         =================================================================== -->
-    <main id="coverView" class="cover-view view-active">
-      <div class="cover-pattern" aria-hidden="true"></div>
+  <!-- ===== PANTALLA 1: PORTADA ===== -->
+  <section id="screen-cover" class="screen active">
+    <svg class="cover-waves" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20,120 Q120,60 220,160 T440,110" fill="none" stroke="#fff" stroke-width="1.5"/>
+      <path d="M-20,145 Q120,85 220,185 T440,135" fill="none" stroke="#fff" stroke-width="1"/>
+      <path d="M-20,650 Q140,590 260,670 T440,620" fill="none" stroke="#fff" stroke-width="1.5"/>
+      <path d="M-20,675 Q140,615 260,695 T440,645" fill="none" stroke="#fff" stroke-width="1"/>
+    </svg>
 
+    <div class="island-bg" aria-hidden="true">
+      <img class="island-img" alt="Mapa oficial de la Isla de La Palma" src="data:image/png;base64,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" />
+    </div>
+
+    <div style="width:100%; display:flex; flex-direction:column; align-items:center; position:relative; z-index:2;">
       <div class="cover-top">
-        <div class="cover-org-pill">
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-            <rect width="24" height="24" rx="5" fill="#FFFFFF"/>
-            <path d="M10 4.5h4v5.5h5.5v4H14v5.5h-4V14H4.5v-4H10V4.5z" fill="#E30613"/>
+        <div class="cr-badge">
+          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="20" fill="#E30613"/>
+            <rect x="2" y="9" width="20" height="6" fill="#E30613"/>
           </svg>
-          <span>Cruz Roja Española · Primeros Auxilios</span>
+          <div class="cr-badge-text">Cruz Roja Española</div>
         </div>
-        <button id="themeBtnCover" class="cover-theme-btn" type="button" aria-label="Cambiar modo oscuro">
-          <span class="theme-icon"></span>
-        </button>
       </div>
 
-      <section class="cover-hero">
-        <div class="emblem-wrap" aria-hidden="true">
-          <svg width="72" height="72" viewBox="0 0 24 24">
-            <path d="M9.5 2.5h5v7h7v5h-7v7h-5v-7h-7v-5h7v-7z" fill="#E30613"/>
-          </svg>
-        </div>
+      <div class="offline-pill">
+        <span>&#9889;</span> 100% Offline &bull; Sin cobertura
+      </div>
+    </div>
 
-        <h1 class="cover-title">Guía de Primeros Auxilios</h1>
-        <p class="cover-subtitle">Consulta rápida offline · Protocolos de actuación</p>
+    <div class="island-spacer"></div>
 
-        <div class="offline-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-          <span>Disponible sin conexión</span>
-        </div>
+    <div class="cover-bottom">
+      <h1 class="cover-title">Guía de<br>Primeros Auxilios</h1>
+      <p class="cover-sub">Protocolos de Emergencia y Soporte Vital</p>
+      <div class="edition-tag">Edición Local</div>
 
-        <div class="cover-actions">
-          <button id="enterGuideBtn" class="btn-cover-primary" type="button">
-            <span>ACCEDER A LA GUÍA</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
+      <button class="btn-enter" id="btn-open-menu">Acceder a la guía &rarr;</button>
 
-          <a href="tel:112" class="btn-cover-112">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-            </svg>
-            <span>LLAMAR AL 112</span>
-          </a>
-        </div>
-      </section>
-
-      <footer class="cover-footer">
-        Basado en protocolos de actuación en Primeros Auxilios
-      </footer>
-    </main>
-
-    <!-- ===================================================================
-         CABECERA FIJA (PARA MENÚ Y FICHAS)
-         =================================================================== -->
-    <header id="topbar" class="topbar hidden">
-      <div class="topbar-left">
-        <button id="backBtn" class="nav-btn" type="button" aria-label="Volver">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span id="backBtnLabel">Inicio</span>
-        </button>
+      <div class="cover-actions-row">
+        <a class="btn-112-cover" href="tel:112">&#128222; Emergencias 112</a>
+        <button class="btn-gps-cover" id="btn-open-gps-cover">&#128205; Coordenadas GPS</button>
       </div>
 
-      <div class="topbar-center">
-        <div class="topbar-brand">
-          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9.5 2.5h5v7h7v5h-7v7h-5v-7h-7v-5h7v-7z" fill="currentColor"/>
-          </svg>
-          <span>Cruz Roja Española</span>
+      <div class="cover-footer">
+        <div><strong>CRUZ ROJA ESPAÑOLA &bull; LA PALMA</strong></div>
+        <div>Disponible sin conexión a Internet</div>
+        <div class="version-row">
+          <span id="version-label-cover">v1.1 &bull; 21/12/2026</span>
+          <button class="btn-update-link" id="btn-update-cover">Buscar actualización</button>
         </div>
-        <div id="topbarTitle" class="topbar-title">Protocolos</div>
       </div>
+    </div>
+  </section>
 
-      <div class="topbar-right">
-        <button id="themeBtnHeader" class="nav-btn" type="button" aria-label="Cambiar modo oscuro">
-          <span class="theme-icon"></span>
-        </button>
+  <!-- ===== PANTALLA 2: MENÚ DE PROTOCOLOS ===== -->
+  <section id="screen-menu" class="screen">
+    <header class="app-header">
+      <div class="header-left" style="cursor:pointer;" id="btn-go-cover">
+        <div class="header-cross">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="20" fill="#E30613"/>
+            <rect x="2" y="9" width="20" height="6" fill="#E30613"/>
+          </svg>
+        </div>
+        <div>
+          <div class="header-title">Cruz Roja Española</div>
+          <div class="header-sub">La Palma</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="btn-open-gps-menu" title="Coordenadas GPS">&#128205; GPS</button>
+        <button class="icon-btn" id="btn-dark-menu" title="Modo oscuro">&#127769;</button>
       </div>
     </header>
 
-    <!-- ===================================================================
-         PANTALLA 2: MENÚ PRINCIPAL DE PROTOCOLOS
-         =================================================================== -->
-    <section id="menuView" class="content-pad hidden">
-      <div class="search-wrap">
-        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input id="searchInput" class="search-input" type="search" placeholder="Buscar (rcp, infarto, quemadura, sangre...)" autocomplete="off">
+    <main class="menu-body">
+      <div class="search-box">
+        <span class="search-icon">&#128269;</span>
+        <input type="search" id="search-input" placeholder="Buscar protocolo, síntoma o lesión..." autocomplete="off" />
       </div>
+      <div class="grid" id="protocol-grid"></div>
 
-      <div class="grid-label">
-        <span>Selecciona una situación</span>
-        <span id="resultCount">10 protocolos</span>
+      <div class="menu-footer-meta">
+        <span>Versión v1.1 &bull; 21/12/2026</span>
+        <button class="btn-update-menu" id="btn-update-menu">&#8635; Buscar actualización</button>
       </div>
+    </main>
 
-      <div id="protocolGrid" class="protocol-grid"></div>
-    </section>
-
-    <!-- ===================================================================
-         PANTALLA 3: FICHA DETALLADA DEL PROTOCOLO
-         =================================================================== -->
-    <section id="detailView" class="content-pad hidden">
-      <div id="detailContent"></div>
-    </section>
-
-    <!-- ===================================================================
-         BARRA INFERIOR FIJA 112
-         =================================================================== -->
-    <div id="bottomBar" class="bottom-bar hidden">
-      <a href="tel:112" class="btn-112-sticky">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-        </svg>
-        <span>LLAMAR AL 112 (Emergencias)</span>
-      </a>
+    <div class="bottom-bar">
+      <a class="btn-112-bar" href="tel:112">&#128680; LLAMAR AL 112 (EMERGENCIAS)</a>
     </div>
+  </section>
 
-  </div>
+  <!-- ===== PANTALLA 3: DETALLE DE PROTOCOLO ===== -->
+  <section id="screen-detail" class="screen">
+    <header class="app-header">
+      <button class="icon-btn" id="btn-back-menu">&larr; Volver</button>
+      <div class="header-title" style="flex:1; text-align:center; font-size:14px;">Protocolo PPAA</div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="btn-open-gps-detail" title="Coordenadas GPS">&#128205;</button>
+        <button class="icon-btn" id="btn-dark-detail" title="Modo oscuro">&#127769;</button>
+      </div>
+    </header>
+
+    <main class="detail-body" id="detail-content"></main>
+
+    <div class="bottom-bar">
+      <a class="btn-112-bar" href="tel:112">&#128680; LLAMAR AL 112 (EMERGENCIAS)</a>
+    </div>
+  </section>
+
+  <!-- ===== PANTALLA 4: COORDENADAS GPS (OFFLINE / GNSS) ===== -->
+  <section id="screen-gps" class="screen">
+    <header class="app-header">
+      <button class="icon-btn" id="btn-back-from-gps">&larr; Volver</button>
+      <div class="header-title" style="flex:1; text-align:center; font-size:14px;">Coordenadas GPS</div>
+      <button class="icon-btn" id="btn-dark-gps" title="Modo oscuro">&#127769;</button>
+    </header>
+
+    <main class="detail-body">
+      <h2 class="detail-heading">&#128205; Ubicación actual (GNSS)</h2>
+
+      <div class="gps-card">
+        <div class="gps-status" id="gps-status">Pulsa «Obtener coordenadas» para activar el GPS del móvil.</div>
+
+        <div class="coord-grid">
+          <div class="coord-box">
+            <div class="coord-label">Latitud (grados decimales)</div>
+            <div class="coord-val" id="gps-lat">—</div>
+          </div>
+          <div class="coord-box">
+            <div class="coord-label">Longitud (grados decimales)</div>
+            <div class="coord-val" id="gps-lon">—</div>
+          </div>
+          <div class="coord-box">
+            <div class="coord-label">Formato para dictar (GMS)</div>
+            <div class="coord-val" style="font-size:16px;" id="gps-dms">—</div>
+          </div>
+        </div>
+
+        <div class="gps-meta-row">
+          <div class="coord-box">
+            <div class="coord-label">Precisión aprox.</div>
+            <div class="gps-meta-val" id="gps-acc">—</div>
+          </div>
+          <div class="coord-box">
+            <div class="coord-label">Altitud aprox.</div>
+            <div class="gps-meta-val" id="gps-alt">—</div>
+          </div>
+        </div>
+
+        <div class="gps-btn-row">
+          <button class="btn-primary" id="btn-get-gps">&#128225; Obtener coordenadas</button>
+          <button class="btn-secondary" id="btn-copy-gps" disabled>&#128203; Copiar coordenadas</button>
+          <a class="btn-secondary" id="btn-open-maps" href="#" target="_blank" rel="noopener" style="display:none;">&#128506;&#65039; Abrir en Google Maps (requiere datos)</a>
+        </div>
+      </div>
+
+      <div class="gps-note">
+        <strong>Uso sin cobertura móvil:</strong> el receptor GPS/GNSS del teléfono puede calcular las coordenadas aunque no haya señal de datos (tarda más en frío y pierde precisión en barrancos o monte cerrado). Sin red no se pueden enviar por internet ni cargar mapas, pero sí leerlas en pantalla y dictarlas por radio (TETRA/PMR) o al 112.
+      </div>
+    </main>
+
+    <div class="bottom-bar">
+      <a class="btn-112-bar" href="tel:112">&#128680; LLAMAR AL 112 (EMERGENCIAS)</a>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    /* =====================================================================
-       BASE DE DATOS OFFLINE DE PROTOCOLOS (10 CAMPOS HABITUALES EN PPAA)
-       ===================================================================== */
+    const APP_VERSION = 'v1.1 · 21/12/2026';
+
     const PROTOCOLS = [
-      {
-        id: 'pas',
-        title: 'Conducta PAS',
-        subtitle: 'Proteger, Avisar y Socorrer',
-        tag: 'Proteger · Avisar · Socorrer',
-        keywords: 'pas proteger avisar socorrer accidente trafico seguridad inicio protocolo emergencia',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`,
-        callWhen: 'Llama al <strong>112</strong> siempre que haya víctimas graves, riesgo para las personas o dudas sobre la gravedad del incidente.',
-        steps: [
-          '<strong>P — PROTEGER:</strong> Asegúrate de que el lugar es seguro para ti, para la víctima y para los demás. Señaliza el accidente, corta el peligro (electricidad, tráfico, gas) o espera ayuda si el riesgo es extremo.',
-          '<strong>A — AVISAR:</strong> Llama al <strong>112</strong> indicando con calma: <em>dónde</em> ocurre (ubicación exacta), <em>qué</em> ha pasado, <em>cuántas</em> personas están heridas y <em>en qué estado</em> se encuentran (consciencia y respiración).',
-          '<strong>S — SOCORRER:</strong> Una vez protegida la escena y activado el 112, atiende a la víctima priorizando el peligro vital: comprueba consciencia, respiración y controla hemorragias graves.',
-          '<strong>Acompaña y tranquiliza:</strong> Mantén la calma, habla a la víctima con voz serena y evita aglomeraciones alrededor mientras llegan los servicios de emergencia.'
-        ],
-        donts: [
-          'No te pongas nunca en peligro intentando rescatar a alguien sin asegurar la zona.',
-          'No cuelgues la llamada al 112 hasta que el operador te lo indique.',
-          'No muevas a un herido si no hay un peligro vital inmediato (incendio, explosión, atropello).'
-        ]
-      },
       {
         id: 'pcr',
         title: 'PCR / SVB y DESA',
-        subtitle: 'Parada cardiorrespiratoria en adultos',
-        tag: 'Metrónomo 110 lpm',
+        icon: '&#10084;&#65039;',
         featured: true,
-        hasMetronome: true,
-        keywords: 'rcp parada cardiaca infarto corazon desa desfibrilador compresiones reanimacion svb 110 30 2',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path><polyline points="4 12 8 12 10 8 13 16 15.5 12 20 12"></polyline></svg>`,
-        callWhen: 'Llama al <strong>112 inmediatamente</strong> si la víctima no responde y no respira con normalidad. Pon el móvil en altavoz y pide un <strong>DESA</strong>.',
+        keywords: 'parada rcp desa desfibrilador corazon no respira compresiones',
+        call112: 'Llama al 112 inmediatamente si la víctima no responde y no respira con normalidad. Pide un DESA cercano.',
         steps: [
-          '<strong>Comprueba consciencia:</strong> Sacude suavemente los hombros y pregunta en voz alta: «¿Se encuentra bien?».',
-          '<strong>Abre vía aérea y valora respiración (máx. 10 s):</strong> Maniobra frente-mentón. Comprueba si respira con normalidad (los jadeos agónicos NO son respiración normal).',
-          '<strong>Avisa al 112 y pide un DESA:</strong> Si hay otra persona, envíala a por el desfibrilador más cercano mientras tú empiezas.',
-          '<strong>Inicia compresiones torácicas:</strong> Talón de la mano en el centro del pecho. Comprime <strong>5–6 cm</strong> de profundidad a un ritmo de <strong>100–120 lpm</strong> dejando reexpandir el pecho por completo.',
-          '<strong>Ventilaciones (si estás formado):</strong> Alterna <strong>30 compresiones y 2 ventilaciones</strong>. Si no tienes formación o barrera, realiza <strong>compresiones continuas</strong>.',
-          '<strong>Conecta el DESA en cuanto llegue:</strong> Enciéndelo, pega los parches siguiendo los dibujos y obedece las instrucciones de voz.'
+          'Asegura el entorno antes de acercarte (conducta PAS: Proteger, Avisar, Socorrer).',
+          'Comprueba consciencia sacudiendo suavemente por los hombros y preguntando en voz alta.',
+          'Abre la vía aérea (maniobra frente-mentón) y comprueba si respira con normalidad (máximo 10 s).',
+          'Si no respira normalmente, llama al 112 (pon altavoz) y pide un DESA.',
+          'Inicia compresiones torácicas en el centro del pecho: 100–120 lpm, profundidad 5–6 cm, dejando reexpandir.',
+          'Si tienes formación, alterna 30 compresiones / 2 ventilaciones. Si no, solo compresiones continuas.',
+          'En cuanto llegue el DESA, enciéndelo, coloca los parches y sigue sus instrucciones sin interrumpir más de lo necesario.'
         ],
-        donts: [
-          'No interrumpas las compresiones más de 10 segundos.',
-          'No dejes apoyado el peso sobre el tórax entre compresión y compresión.',
-          'No toques a la víctima mientras el DESA analiza el ritmo o administra la descarga.'
-        ]
+        dont: [
+          'No pierdas tiempo buscando el pulso si no eres personal entrenado.',
+          'No detengas las compresiones salvo cuando el DESA analice el ritmo o indique descarga.',
+          'No toques a la víctima durante el análisis o la descarga del DESA.'
+        ],
+        hasMetronome: true
       },
       {
         id: 'ovace',
-        title: 'Atragantamiento',
-        subtitle: 'Obstrucción de vía aérea (OVACE)',
-        tag: '5 golpes + 5 compresiones',
-        keywords: 'atragantamiento ovace heimlich asfixia ahogo comida tos obstruccion',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="3"></circle><path d="M12 9.5v11.5"></path><path d="M7.5 14.5c-2 1-3 3-3 6"></path><path d="M16.5 14.5c2 1 3 3 3 6"></path><path d="M8.5 12l3.5 2 3.5-2"></path></svg>`,
-        callWhen: 'Llama al <strong>112</strong> si la persona no puede toser ni respirar, tras varios ciclos sin éxito o si pierde la consciencia.',
+        title: 'Atragantamiento (OVACE)',
+        icon: '&#129319;',
+        keywords: 'ahogo asfixia comida cuerpo extrano heimlich tos',
+        call112: 'Llama al 112 si la obstrucción es grave (no puede toser, hablar ni respirar) o si pierde la consciencia.',
         steps: [
-          '<strong>Obstrucción leve (tos eficaz):</strong> Si puede hablar, toser con fuerza o respirar, <strong>anímalo a seguir tosiendo</strong> y vigila sin golpear.',
-          '<strong>Obstrucción grave — 5 golpes en la espalda:</strong> Colócate a un lado y detrás, inclina a la víctima hacia adelante y da <strong>5 golpes firmes entre los omóplatos</strong>.',
-          '<strong>5 compresiones abdominales (Heimlich):</strong> Si no expulsa el objeto, rodea su cintura desde atrás, sitúa el puño sobre el ombligo (bajo el esternón) y presiona hacia adentro y hacia arriba.',
-          '<strong>Alterna 5 + 5:</strong> Repite ciclos de 5 golpes y 5 compresiones hasta que expulse el objeto o pierda el conocimiento.',
-          '<strong>Si queda inconsciente:</strong> Acuéstala con cuidado en el suelo, <strong>llama al 112</strong> e inicia inmediatamente la <strong>RCP (30:2)</strong>.'
+          'Si puede toser con fuerza, anímale a seguir tosiendo sin golpear la espalda.',
+          'Si no puede toser ni hablar, inclínale hacia delante y da 5 golpes secos interescapulares con el talón de la mano.',
+          'Si continúa obstruido, realiza 5 compresiones abdominales (maniobra de Heimlich) entre el ombligo y el esternón.',
+          'Alterna 5 golpes en la espalda y 5 compresiones abdominales hasta que expulse el objeto o quede inconsciente.',
+          'Si pierde la consciencia, túmbale con cuidado, avisa al 112 e inicia RCP (30:2).'
         ],
-        donts: [
-          'No des golpes ni compresiones mientras la víctima siga tosiendo eficazmente.',
-          'No metas los dedos a ciegas en la boca para buscar el objeto.',
-          'No hagas compresiones abdominales en embarazadas avanzadas ni lactantes (usa compresiones torácicas).',
-          'No le des agua ni comida.'
+        dont: [
+          'No golpees la espalda si la persona está tosiendo de forma efectiva.',
+          'No introduzcas los dedos a ciegas en la boca para buscar el objeto.',
+          'No realices compresiones abdominales en embarazadas o lactantes (usa compresiones torácicas).'
         ]
       },
       {
         id: 'hemorragias',
-        title: 'Hemorragias y Heridas',
-        subtitle: 'Control de sangrado y cura básica',
-        tag: 'Presión directa',
-        keywords: 'sangre hemorragia herida corte torniquete gasa nariz epistaxis amputacion',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>`,
-        callWhen: 'Llama al <strong>112</strong> ante sangrado abundante que no cesa, herida profunda, objeto clavado, hemorragia interna o signos de shock (palidez, sudor frío, mareo).',
+        title: 'Hemorragias',
+        icon: '&#129656;',
+        keywords: 'sangre herida corte torniquete hemorragia',
+        call112: 'Llama al 112 ante sangrado abundante, incontrolable, amputaciones o signos de shock (palidez, sudor frío, mareo).',
         steps: [
-          '<strong>Protégete:</strong> Ponte guantes desechables o utiliza una barrera limpia antes de tocar la sangre.',
-          '<strong>Presión directa y firme:</strong> Cubre la herida con gasas o paño limpio y presiona con fuerza constante al menos <strong>10 minutos</strong>.',
-          '<strong>Si se empapa, añade encima:</strong> Coloca nuevas gasas sobre las anteriores sin retirar la primera.',
-          '<strong>Torniquete (solo extremidad y sangrado masivo):</strong> Si la sangre sale a chorro o no se controla con presión directa, colócalo 5–7 cm por encima de la herida, aprieta hasta cortar el sangrado y <strong>anota la hora</strong>.',
-          '<strong>Sangrado nasal:</strong> Inclina la cabeza ligeramente <strong>hacia adelante</strong> y pinza la parte blanda de la nariz 10 minutos.'
+          'Protégete con guantes si están disponibles.',
+          'Realiza presión directa firme sobre la herida con gasas o un paño limpio.',
+          'Si las gasas se empapan, añade más encima sin retirar las anteriores.',
+          'Si el sangrado en una extremidad no cede y compromete la vida, aplica un torniquete comercial si sabes usarlo.',
+          'Mantén a la víctima tumbada, abrigada y tranquila hasta la llegada del 112.'
         ],
-        donts: [
-          'No retires objetos clavados (cuchillos, cristales, metales); fíjalos alrededor.',
-          'No quites la primera gasa empapada de sangre.',
-          'No aflojes ni retires un torniquete una vez colocado.',
-          'No eches alcohol, café ni remedios caseros sobre heridas abiertas.'
+        dont: [
+          'No retires la primera capa de gasas empapadas.',
+          'No uses torniquetes improvisados ni los aflojes una vez colocados.',
+          'No extraigas objetos clavados; estabilízalos alrededor.'
         ]
       },
       {
         id: 'quemaduras',
         title: 'Quemaduras',
-        subtitle: 'Térmicas, químicas o eléctricas',
-        tag: 'Enfriar con agua',
-        keywords: 'quemadura fuego agua caliente ampolla sol aceite quimico electrica escaldadura',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>`,
-        callWhen: 'Llama al <strong>112</strong> si la quemadura es extensa, profunda, eléctrica, química, o afecta a cara, manos, pies, articulaciones, genitales o vía aérea.',
+        icon: '&#128293;',
+        keywords: 'fuego calor agua hirviendo ampolla sol quemadura',
+        call112: 'Llama al 112 si son extensas, profundas, en cara/manos/genitales, eléctricas o químicas.',
         steps: [
-          '<strong>Elimina el origen:</strong> Apaga la llama, retira productos químicos o <strong>corta la corriente eléctrica</strong> antes de tocar a la persona.',
-          '<strong>Enfría con agua fresca corriente:</strong> Mantén la zona bajo el grifo (agua fresca, no helada) durante <strong>15–20 minutos</strong>.',
-          '<strong>Retira anillos y relojes:</strong> Quita objetos que puedan apretar si la zona se inflama y ropa que <em>no</em> esté pegada.',
-          '<strong>Cubre sin apretar:</strong> Protege con gasas estériles húmedas o un paño limpio que no suelte pelusa.'
+          'Aparta a la víctima de la fuente de calor con seguridad.',
+          'Enfría la zona con agua fresca corriente (no helada) durante 10–20 minutos.',
+          'Retira anillos, relojes o ropa suelta que no esté pegada a la piel.',
+          'Cubre con gasas estériles húmedas o film transparente sin apretar.'
         ],
-        donts: [
-          'No pinches ni revientes las ampollas.',
-          'No apliques hielo directo, pasta de dientes, mantequilla, aceite ni cremas caseras.',
-          'No arranques la ropa que haya quedado adherida a la piel.',
-          'No toques a una víctima de electrocución sin cortar antes la corriente.'
+        dont: [
+          'No apliques hielo, pasta de dientes, aceite ni pomadas caseras.',
+          'No rompas las ampollas.',
+          'No despegues la ropa adherida a la piel.'
         ]
       },
       {
         id: 'traumatismos',
-        title: 'Traumatismos y Fracturas',
-        subtitle: 'Golpes, esguinces y sospecha medular',
-        tag: 'Inmovilizar en bloque',
-        keywords: 'fractura hueso golpe caida cabeza cuello columna esguince luxacion traumatismo',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"></path></svg>`,
-        callWhen: 'Llama al <strong>112</strong> ante golpe fuerte en cabeza/cuello/espalda, deformidad evidente, fractura abierta, dolor intenso o imposibilidad de mover la extremidad.',
+        title: 'Traumatismos y Esguinces',
+        icon: '&#129460;',
+        keywords: 'golpe fractura hueso roto caida esguince torcedura',
+        call112: 'Llama al 112 ante deformidad grave, fractura abierta, golpe en cabeza/cuello/espalda o pérdida de sensibilidad.',
         steps: [
-          '<strong>Sospecha lesión medular:</strong> Tras caídas de altura, accidentes de tráfico o golpes en cabeza/cuello, <strong>no muevas</strong> a la víctima.',
-          '<strong>Inmoviliza tal como está:</strong> Sujeta la zona afectada con suavidad evitando movimientos bruscos hasta que lleguen los sanitarios.',
-          '<strong>Frío local indirecto:</strong> En golpes o esguinces cerrados, aplica hielo envuelto en un paño durante 15 minutos.',
-          '<strong>Fractura abierta:</strong> Cubre suavemente con gasas estériles y controla el sangrado alrededor sin presionar el hueso.'
+          'Evita mover la zona lesionada y mantén a la persona en reposo.',
+          'Aplica frío local envuelto en un paño durante 15–20 minutos (si no hay herida abierta).',
+          'Inmoviliza la extremidad en la posición en que se encuentre, abarcando articulación superior e inferior.',
+          'Vigila coloración, temperatura y sensibilidad de los dedos.'
         ],
-        donts: [
-          'No intentes recolocar, enderezar ni tirar de un hueso fracturado o luxado.',
-          'No quites el casco a un motorista accidentado si no eres personal entrenado.',
-          'No des comida, bebida ni analgésicos por si requiere intervención quirúrgica.'
+        dont: [
+          'No intentes recolocar un hueso deformado.',
+          'No apliques calor en las primeras horas.',
+          'No muevas a la víctima si sospechas lesión de columna o cuello.'
         ]
       },
       {
-        id: 'sincope',
-        title: 'Pérdida de consciencia',
-        subtitle: 'Síncope, lipotimia y desmayo',
-        tag: 'Posición Lateral (PLS)',
-        keywords: 'desmayo sincope lipotimia mareo inconsciente pls posicion lateral seguridad',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 15s1.5-2 4-2 4 2 4 2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`,
-        callWhen: 'Llama al <strong>112</strong> si no recupera la consciencia en pocos segundos, si respira mal, si es mayor/embarazada/diabética o si hubo golpe al caer.',
+        id: 'consciencia',
+        title: 'Pérdida de Consciencia',
+        icon: '&#128565;',
+        keywords: 'desmayo sincope mareo inconsciente pls lateral',
+        call112: 'Llama al 112 si no se recupera en pocos segundos, si no respira con normalidad o si se golpeó la cabeza.',
         steps: [
-          '<strong>Valora consciencia y respiración:</strong> Si responde pero está muy mareada, túmbala boca arriba y <strong>eleva las piernas unos 30 cm</strong> (si no hay golpe previo).',
-          '<strong>Si está inconsciente pero respira normal:</strong> Colócala en <strong>Posición Lateral de Seguridad (PLS)</strong> para mantener libre la vía aérea.',
-          '<strong>Ventila y afloja ropa:</strong> Retira curiosos, afloja cinturón o cuello de camisa y asegura aire fresco.',
-          '<strong>Vigila hasta su recuperación:</strong> Comprueba periódicamente que sigue respirando con normalidad. Si deja de respirar, inicia <strong>RCP</strong>.'
+          'Comprueba si responde y si respira con normalidad.',
+          'Si respira normalmente y está inconsciente, colócala en Posición Lateral de Seguridad (PLS).',
+          'Si es un mareo/lipotimia y recupera rápido, túmbala boca arriba y eleva ligeramente las piernas.',
+          'Afloja prendas ajustadas y vigila la respiración continuamente hasta que llegue ayuda.'
         ],
-        donts: [
-          'No le des agua, café ni alimentos hasta que esté totalmente despierta y sentada.',
-          'No le des bofetadas ni la zarandees para despertarla.',
-          'No la levantes bruscamente en cuanto abra los ojos (puede volver a caerse).'
+        dont: [
+          'No des agua, comida ni medicamentos a una persona semiinconsciente.',
+          'No abofetees ni zarandees para intentar despertarla.'
         ]
       },
       {
         id: 'convulsiones',
         title: 'Convulsiones',
-        subtitle: 'Crisis epilépticas y sacudidas',
-        tag: 'Proteger y cronometrar',
-        keywords: 'convulsion epilepsia temblores ataque espasmos cabeza crisis',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
-        callWhen: 'Llama al <strong>112</strong> si la crisis dura más de <strong>5 minutos</strong>, se repite, es la primera vez, hay lesión, embarazo o no recupera consciencia tras terminar.',
+        icon: '&#9889;',
+        keywords: 'epilepsia ataque temblor convulsion crisis',
+        call112: 'Llama al 112 si dura más de 5 minutos, si se repite, si es la primera crisis o si hay lesión.',
         steps: [
-          '<strong>Protege la cabeza y despeja:</strong> Aparta objetos duros cercanos y coloca algo blando (chaqueta, cojín) bajo la cabeza.',
-          '<strong>Controla el tiempo:</strong> Mira el reloj para anotar cuánto dura la convulsión (dato clave para el 112).',
-          '<strong>Afloja ropa apretada:</strong> Desabrocha cuello de camisa o pañuelos para facilitar la respiración.',
-          '<strong>Al terminar las sacudidas:</strong> Coloca a la persona en <strong>Posición Lateral de Seguridad (PLS)</strong> y acompáñala con calma hasta que se oriente.'
+          'Mantén la calma y controla el tiempo de duración de la crisis.',
+          'Despeja la zona de objetos peligrosos y protege la cabeza con algo blando.',
+          'Cuando cedan los movimientos, coloca a la víctima en PLS y vigila su respiración.'
         ],
-        donts: [
-          'No sujetes ni inmovilices con fuerza a la persona durante la crisis.',
-          'No metas NADA en la boca (ni dedos, ni pañuelos, ni cucharas: no se traga la lengua).',
-          'No le des agua ni medicación hasta que esté completamente consciente.'
+        dont: [
+          'No sujetes ni inmovilices sus extremidades.',
+          'No introduzcas nada en la boca (ni dedos, ni pañuelos, ni objetos).'
         ]
       },
       {
         id: 'intoxicaciones',
         title: 'Intoxicaciones',
-        subtitle: 'Ingesta, inhalación o contacto tóxico',
-        tag: 'Guardar envase · No vomitar',
-        keywords: 'intoxicacion veneno lejia pastillas farmacos droga gas monoxido quimico toxico',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
-        callWhen: 'Llama al <strong>112</strong> inmediatamente o al Instituto Nacional de Toxicología (<strong>915 620 420</strong>) con el envase del producto en la mano.',
+        icon: '&#9888;&#65039;',
+        keywords: 'veneno pastillas medicamento lejia toxico quimico gas',
+        call112: 'Llama al 112 (o al Instituto Nacional de Toxicología: 91 562 04 20) indicando qué sustancia tomó, cantidad y hora.',
         steps: [
-          '<strong>Seguridad primero:</strong> Si es un gas o humo, ventila o espera a los bomberos antes de entrar en un espacio cerrado.',
-          '<strong>Recoge la información:</strong> Guarda el envase, indica sustancia, cantidad aproximada, hora y edad/peso de la víctima.',
-          '<strong>Si afecta a piel u ojos:</strong> Lava con agua abundante y continua durante <strong>15–20 minutos</strong>.',
-          '<strong>Vigila constantes:</strong> Si está inconsciente pero respira, ponla en PLS. Si no respira, inicia <strong>RCP</strong>.'
+          'Asegura tu propia seguridad (ventila el espacio si hay gases o humos).',
+          'Conserva el envase, etiqueta o restos para mostrarlos a los sanitarios.',
+          'Si está consciente y alerta, sigue exclusivamente las indicaciones médicas del 112.',
+          'Si está inconsciente pero respira, colócala en PLS. Si no respira, inicia RCP.'
         ],
-        donts: [
-          'No provoques el vómito bajo ningún concepto (riesgo grave de quemaduras y aspiración).',
-          'No des leche, aceite ni remedios caseros para «neutralizar» el producto.',
-          'No tires el envase ni la etiqueta del producto ingerido.'
+        dont: [
+          'No provoques el vómito salvo indicación expresa del 112/Toxicología.',
+          'No des leche, aceite ni remedios caseros.'
         ]
       },
       {
         id: 'picaduras',
         title: 'Picaduras y Mordeduras',
-        subtitle: 'Insectos, medusas, perros y serpientes',
-        tag: 'Frío local · Anafilaxia',
-        keywords: 'picadura avispa abeja medusa mordedura perro serpiente vibora alergia anafilaxia',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01"></path><path d="M15 10h.01"></path><path d="M12 14v3"></path></svg>`,
-        callWhen: 'Llama al <strong>112</strong> si hay signos de <strong>anafilaxia</strong> (dificultad al respirar, hinchazón de labios/lengua/cara, mareo), mordedura de serpiente o herida profunda de animal.',
+        icon: '&#128029;',
+        keywords: 'avispa abeja medusa perro serpiente alergia anafilaxia',
+        call112: 'Llama al 112 si hay dificultad para respirar, hinchazón de cara/labios/garganta, mareo o antecedentes de alergia grave.',
         steps: [
-          '<strong>Avispa o abeja:</strong> Si hay aguijón, retíralo raspando con cuidado (con tarjeta o uña, sin apretar). Lava y aplica <strong>frío local</strong>.',
-          '<strong>Mordedura de animal (perro, gato):</strong> Lava con agua abundante y jabón durante 10 minutos, controla el sangrado y acude a valoración sanitaria.',
-          '<strong>Picadura de medusa:</strong> Retira restos con pinzas (sin frotar), lava con <strong>agua de mar</strong> (no dulce) y aplica frío envuelto en un paño.',
-          '<strong>Mordedura de serpiente:</strong> Tranquiliza a la víctima, inmoviliza la extremidad en reposo a la altura del corazón y acude a urgencias / 112.'
+          'Retira el aguijón (si es abeja) raspando suavemente sin apretar la bolsa del veneno.',
+          'Lava la herida con agua y jabón y aplica frío local envuelto en un paño.',
+          'Si tiene autoinyector de adrenalina prescrito y síntomas graves, ayúdale a usarlo.'
         ],
-        donts: [
-          'No hagas cortes, ni succiones veneno, ni apliques torniquetes en mordeduras de serpiente.',
-          'No apliques agua dulce ni frotes la piel en picaduras de medusa.',
-          'No aprietes el aguijón con pinzas si puedes romper el saco de veneno.'
+        dont: [
+          'No aprietes ni succiones la herida.',
+          'No apliques barro ni alcohol sobre picaduras de medusa (usa agua de mar).'
+        ]
+      },
+      {
+        id: 'temperatura',
+        title: 'Golpe de Calor / Hipotermia',
+        icon: '&#127777;&#65039;',
+        keywords: 'calor insolacion fiebre frio hipotermia temperatura',
+        call112: 'Llama al 112 si hay confusión, desmayo, piel muy caliente/seca (golpe de calor) o temblor intenso con letargo (hipotermia).',
+        steps: [
+          'Golpe de calor: lleva a la persona a un lugar fresco y a la sombra, retira ropa sobrante y enfría con paños húmedos (cuello, axilas, ingles).',
+          'Si está plenamente consciente en golpe de calor, ofrece pequeños sorbos de agua fresca.',
+          'Hipotermia: traslada a lugar resguardado, quita ropa mojada y abriga de forma progresiva con mantas secas.'
+        ],
+        dont: [
+          'No des líquidos si está confusa o somnolienta.',
+          'En hipotermia, no apliques calor directo ni frotes fuertemente las extremidades.'
         ]
       }
     ];
 
-    /* =====================================================================
-       REFERENCIAS DEL DOM Y ESTADO GLOBAL
-       ===================================================================== */
-    const coverView = document.getElementById('coverView');
-    const menuView = document.getElementById('menuView');
-    const detailView = document.getElementById('detailView');
-    const topbar = document.getElementById('topbar');
-    const bottomBar = document.getElementById('bottomBar');
-    const topbarTitle = document.getElementById('topbarTitle');
-    const backBtn = document.getElementById('backBtn');
-    const backBtnLabel = document.getElementById('backBtnLabel');
-    const enterGuideBtn = document.getElementById('enterGuideBtn');
-    const searchInput = document.getElementById('searchInput');
-    const protocolGrid = document.getElementById('protocolGrid');
-    const resultCount = document.getElementById('resultCount');
-    const detailContent = document.getElementById('detailContent');
-    const themeBtnCover = document.getElementById('themeBtnCover');
-    const themeBtnHeader = document.getElementById('themeBtnHeader');
+    // Estado y navegación
+    const screens = {
+      cover: document.getElementById('screen-cover'),
+      menu: document.getElementById('screen-menu'),
+      detail: document.getElementById('screen-detail'),
+      gps: document.getElementById('screen-gps')
+    };
+    let lastScreenBeforeGps = 'menu';
 
-    let currentView = 'cover';
-    let metroInterval = null;
-    let timerInterval = null;
-    let elapsedSeconds = 0;
-    let audioCtx = null;
-
-    /* =====================================================================
-       MODO OSCURO (SOL / LUNA) CON MEMORIA LOCAL
-       ===================================================================== */
-    const SUN_SVG = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
-    const MOON_SVG = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
-
-    function applyTheme(isDark) {
-      document.body.classList.toggle('dark', isDark);
-      document.querySelectorAll('.theme-icon').forEach(el => {
-        el.innerHTML = isDark ? SUN_SVG : MOON_SVG;
-      });
-      try {
-        localStorage.setItem('cre_ppaa_dark', isDark ? '1' : '0');
-      } catch (e) {}
-    }
-
-    function toggleTheme() {
-      applyTheme(!document.body.classList.contains('dark'));
-    }
-
-    themeBtnCover.addEventListener('click', toggleTheme);
-    themeBtnHeader.addEventListener('click', toggleTheme);
-
-    /* =====================================================================
-       NAVEGACIÓN ENTRE VISTAS CON TRANSICIÓN SUAVE
-       ===================================================================== */
-    function setActiveAnimation(el) {
-      el.classList.remove('view-active');
-      void el.offsetWidth;
-      el.classList.add('view-active');
-    }
-
-    function showView(view) {
+    function showScreen(name) {
       stopMetronome();
-      currentView = view;
-
-      coverView.classList.toggle('hidden', view !== 'cover');
-      menuView.classList.toggle('hidden', view !== 'menu');
-      detailView.classList.toggle('hidden', view !== 'detail');
-
-      topbar.classList.toggle('hidden', view === 'cover');
-      bottomBar.classList.toggle('hidden', view === 'cover');
-
-      if (view === 'cover') {
-        setActiveAnimation(coverView);
-      } else if (view === 'menu') {
-        topbarTitle.textContent = 'Protocolos';
-        backBtnLabel.textContent = 'Inicio';
-        setActiveAnimation(menuView);
-      } else if (view === 'detail') {
-        backBtnLabel.textContent = 'Volver';
-        setActiveAnimation(detailView);
-      }
-
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    enterGuideBtn.addEventListener('click', () => showView('menu'));
-
-    backBtn.addEventListener('click', () => {
-      if (currentView === 'detail') {
-        showView('menu');
-      } else {
-        showView('cover');
-      }
-    });
-
-    /* =====================================================================
-       RENDERIZADO DEL MENÚ Y BUSCADOR INSTANTÁNEO
-       ===================================================================== */
-    function normalizeText(str) {
-      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    function openGps(fromScreen) {
+      lastScreenBeforeGps = fromScreen;
+      showScreen('gps');
     }
 
-    function renderGrid(query = '') {
-      const q = normalizeText(query.trim());
-      const items = PROTOCOLS.filter(p => {
-        if (!q) return true;
-        const text = normalizeText(p.title + ' ' + p.subtitle + ' ' + p.tag + ' ' + p.keywords);
-        return text.includes(q);
-      });
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
 
-      resultCount.textContent = items.length === 1 ? '1 protocolo' : `${items.length} protocolos`;
+    // Modo oscuro persistente
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      try {
+        localStorage.setItem('cr_ppaa_dark', document.body.classList.contains('dark') ? '1' : '0');
+      } catch (e) {}
+    }
+    try {
+      if (localStorage.getItem('cr_ppaa_dark') === '1') {
+        document.body.classList.add('dark');
+      }
+    } catch (e) {}
+    document.getElementById('btn-dark-menu').addEventListener('click', toggleDark);
+    document.getElementById('btn-dark-detail').addEventListener('click', toggleDark);
+    document.getElementById('btn-dark-gps').addEventListener('click', toggleDark);
 
-      if (items.length === 0) {
-        protocolGrid.innerHTML = `<div class="empty-state">No hay resultados para «<strong>${query}</strong>». Prueba con: <em>rcp, infarto, quemadura, sangre, desmayo</em>.</div>`;
+    document.getElementById('btn-open-menu').addEventListener('click', () => showScreen('menu'));
+    document.getElementById('btn-go-cover').addEventListener('click', () => showScreen('cover'));
+    document.getElementById('btn-back-menu').addEventListener('click', () => showScreen('menu'));
+
+    document.getElementById('btn-open-gps-cover').addEventListener('click', () => openGps('cover'));
+    document.getElementById('btn-open-gps-menu').addEventListener('click', () => openGps('menu'));
+    document.getElementById('btn-open-gps-detail').addEventListener('click', () => openGps('detail'));
+    document.getElementById('btn-back-from-gps').addEventListener('click', () => showScreen(lastScreenBeforeGps));
+
+    // Buscar actualización manual (compatible con GitHub Pages / caché offline)
+    function checkUpdate() {
+      if (!navigator.onLine) {
+        showToast('Sin conexión. Estás usando ' + APP_VERSION);
         return;
       }
+      showToast('Comprobando nueva versión...');
+      const url = window.location.href.split('#')[0].split('?')[0] + '?t=' + Date.now();
+      window.location.replace(url);
+    }
+    document.getElementById('btn-update-cover').addEventListener('click', checkUpdate);
+    document.getElementById('btn-update-menu').addEventListener('click', checkUpdate);
 
-      protocolGrid.innerHTML = items.map(p => `
-        <button type="button" class="protocol-card ${p.featured ? 'featured' : ''}" onclick="openProtocol('${p.id}')">
-          <div class="protocol-card-icon">${p.icon}</div>
-          <div class="protocol-card-title">${p.title}</div>
-          <div class="protocol-card-tag">${p.tag}</div>
+    // Renderizar menú
+    const gridEl = document.getElementById('protocol-grid');
+    const searchInput = document.getElementById('search-input');
+
+    function renderGrid(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = PROTOCOLS.filter(p =>
+        !q || p.title.toLowerCase().includes(q) || p.keywords.includes(q)
+      );
+      if (!filtered.length) {
+        gridEl.innerHTML = '<div class="empty-msg">No se encontraron protocolos para esa búsqueda.</div>';
+        return;
+      }
+      gridEl.innerHTML = filtered.map(p => `
+        <button class="card ${p.featured ? 'featured' : ''}" onclick="openProtocol('${p.id}')">
+          <div class="card-icon">${p.icon}</div>
+          <div class="card-title">${p.title}</div>
         </button>
       `).join('');
     }
 
     searchInput.addEventListener('input', e => renderGrid(e.target.value));
+    renderGrid();
 
-    /* =====================================================================
-       RENDERIZADO DE LA FICHA DE DETALLE
-       ===================================================================== */
+    // Detalle de protocolo
+    const detailEl = document.getElementById('detail-content');
+
     window.openProtocol = function(id) {
-      const p = PROTOCOLS.find(item => item.id === id);
+      const p = PROTOCOLS.find(x => x.id === id);
       if (!p) return;
-
-      topbarTitle.textContent = p.title;
-      elapsedSeconds = 0;
-
-      const metronomeHtml = p.hasMetronome ? `
-        <div class="metronome-box">
-          <div class="metro-top">
-            <div>
-              <div class="metro-heading">Metrónomo de RCP</div>
-              <div class="metro-sub">Ritmo constante · 110 compresiones/min</div>
-            </div>
-            <div class="metro-timer-pill" aria-label="Tiempo transcurrido">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              <span id="metroTimer">00:00</span>
-            </div>
-          </div>
-
-          <div class="pulse-stage">
-            <div id="pulseOrb" class="pulse-orb">
-              <span class="bpm-num">110</span>
-              <span class="bpm-txt">LPM</span>
-            </div>
-          </div>
-
-          <div class="metro-actions">
-            <button id="metroStartBtn" class="metro-btn metro-btn-start" type="button" onclick="startMetronome()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              <span>Iniciar RCP</span>
-            </button>
-            <button id="metroStopBtn" class="metro-btn metro-btn-stop hidden" type="button" onclick="stopMetronome()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
-              <span>Detener</span>
-            </button>
-            <button class="metro-btn metro-btn-reset" type="button" onclick="resetMetronome()" aria-label="Reiniciar contador">
-              00:00
-            </button>
-          </div>
-
-          <div class="metro-hint">Audio generado localmente en el dispositivo (100% offline).</div>
+      const stepsHtml = p.steps.map((s, i) => `
+        <div class="step-item">
+          <div class="step-num">${i + 1}</div>
+          <div>${s}</div>
+        </div>
+      `).join('');
+      const dontHtml = p.dont.map(d => `<li>${d}</li>`).join('');
+      const metroHtml = p.hasMetronome ? `
+        <div class="metronome-card">
+          <div class="metronome-title">Metrónomo RCP (110 lpm)</div>
+          <div class="bpm-pulse" id="bpm-pulse">110</div>
+          <div class="timer-display" id="cpr-timer">00:00</div>
+          <button class="btn-metro" id="btn-metro-toggle" onclick="toggleMetronome()">Iniciar ritmo y cronómetro</button>
         </div>
       ` : '';
 
-      detailContent.innerHTML = `
-        <div class="detail-hero">
-          <div class="detail-hero-top">
-            <div class="detail-hero-icon">${p.icon}</div>
-            <div>
-              <h2 class="detail-title">${p.title}</h2>
-              <p class="detail-subtitle">${p.subtitle}</p>
-            </div>
-          </div>
-          <div class="call112-banner">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E30613" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <div>${p.callWhen}</div>
-          </div>
-        </div>
-
-        ${metronomeHtml}
-
-        <div class="section-card">
-          <h3 class="section-heading">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-            Pasos de actuación
-          </h3>
-          <ol class="steps-list">
-            ${p.steps.map(s => `<li>${s}</li>`).join('')}
-          </ol>
-        </div>
-
-        <div class="dont-card">
-          <h3 class="dont-heading">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            Qué NO hacer
-          </h3>
-          <ul class="dont-list">
-            ${p.donts.map(d => `<li>${d}</li>`).join('')}
-          </ul>
+      detailEl.innerHTML = `
+        <h2 class="detail-heading">${p.icon} ${p.title}</h2>
+        <div class="alert-112"><strong>Cuándo llamar al 112:</strong> ${p.call112}</div>
+        ${metroHtml}
+        <div class="step-list">${stepsHtml}</div>
+        <div class="dont-box">
+          <h4>&#9888;&#65039; Qué NO hacer</h4>
+          <ul>${dontHtml}</ul>
         </div>
       `;
-
-      showView('detail');
+      showScreen('detail');
     };
 
-    /* =====================================================================
-       METRÓNOMO RCP (110 LPM) + CRONÓMETRO (WEB AUDIO API OFFLINE)
-       ===================================================================== */
-    function formatTime(totalSec) {
-      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const s = String(totalSec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
+    // Metrónomo Web Audio API (offline)
+    let audioCtx = null;
+    let beatTimer = null;
+    let secTimer = null;
+    let elapsedSec = 0;
 
-    function updateTimerUI() {
-      const el = document.getElementById('metroTimer');
-      if (el) el.textContent = formatTime(elapsedSeconds);
-    }
-
-    function playBeep() {
+    function playClick() {
       try {
         if (!audioCtx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContext) return;
-          audioCtx = new AudioContext();
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(920, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.085);
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.09);
+        osc.stop(audioCtx.currentTime + 0.07);
       } catch (e) {}
-    }
-
-    function triggerBeat() {
-      playBeep();
-      const orb = document.getElementById('pulseOrb');
-      if (orb) {
-        orb.classList.add('beat');
-        setTimeout(() => orb.classList.remove('beat'), 140);
+      const pulse = document.getElementById('bpm-pulse');
+      if (pulse) {
+        pulse.classList.add('beat');
+        setTimeout(() => pulse.classList.remove('beat'), 120);
       }
     }
 
-    window.startMetronome = function() {
-      stopMetronome();
-      const intervalMs = Math.round(60000 / 110); // ~545 ms exactos para 110 lpm
-      const startBtn = document.getElementById('metroStartBtn');
-      const stopBtn = document.getElementById('metroStopBtn');
-      if (startBtn) startBtn.classList.add('hidden');
-      if (stopBtn) stopBtn.classList.remove('hidden');
+    function stopMetronome() {
+      if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
+      if (secTimer) { clearInterval(secTimer); secTimer = null; }
+      elapsedSec = 0;
+      const btn = document.getElementById('btn-metro-toggle');
+      if (btn) {
+        btn.classList.remove('running');
+        btn.textContent = 'Iniciar ritmo y cronómetro';
+      }
+    }
 
-      triggerBeat();
-      metroInterval = setInterval(triggerBeat, intervalMs);
-      timerInterval = setInterval(() => {
-        elapsedSeconds += 1;
-        updateTimerUI();
+    window.toggleMetronome = function() {
+      const btn = document.getElementById('btn-metro-toggle');
+      const timerEl = document.getElementById('cpr-timer');
+      if (beatTimer) {
+        stopMetronome();
+        if (timerEl) timerEl.textContent = '00:00';
+        return;
+      }
+      if (btn) {
+        btn.classList.add('running');
+        btn.textContent = 'Detener metrónomo';
+      }
+      playClick();
+      beatTimer = setInterval(playClick, Math.round(60000 / 110));
+      elapsedSec = 0;
+      secTimer = setInterval(() => {
+        elapsedSec++;
+        const m = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+        const s = String(elapsedSec % 60).padStart(2, '0');
+        const el = document.getElementById('cpr-timer');
+        if (el) el.textContent = `${m}:${s}`;
       }, 1000);
     };
 
-    window.stopMetronome = function() {
-      if (metroInterval) {
-        clearInterval(metroInterval);
-        metroInterval = null;
-      }
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      const startBtn = document.getElementById('metroStartBtn');
-      const stopBtn = document.getElementById('metroStopBtn');
-      if (startBtn) startBtn.classList.remove('hidden');
-      if (stopBtn) stopBtn.classList.add('hidden');
-    };
+    // Geolocalización GPS / GNSS
+    let lastCoordsText = '';
+    const gpsStatusEl = document.getElementById('gps-status');
+    const gpsLatEl = document.getElementById('gps-lat');
+    const gpsLonEl = document.getElementById('gps-lon');
+    const gpsDmsEl = document.getElementById('gps-dms');
+    const gpsAccEl = document.getElementById('gps-acc');
+    const gpsAltEl = document.getElementById('gps-alt');
+    const btnGetGps = document.getElementById('btn-get-gps');
+    const btnCopyGps = document.getElementById('btn-copy-gps');
+    const btnOpenMaps = document.getElementById('btn-open-maps');
 
-    window.resetMetronome = function() {
-      elapsedSeconds = 0;
-      updateTimerUI();
-    };
+    function toDMS(deg, isLat) {
+      const dir = isLat ? (deg >= 0 ? 'N' : 'S') : (deg >= 0 ? 'E' : 'O');
+      const abs = Math.abs(deg);
+      const d = Math.floor(abs);
+      const minFloat = (abs - d) * 60;
+      const m = Math.floor(minFloat);
+      const s = ((minFloat - m) * 60).toFixed(1);
+      return `${d}° ${m}' ${s}" ${dir}`;
+    }
 
-    /* =====================================================================
-       INICIALIZACIÓN
-       ===================================================================== */
-    window.addEventListener('DOMContentLoaded', () => {
-      let savedDark = false;
-      try {
-        savedDark = localStorage.getItem('cre_ppaa_dark') === '1';
-      } catch (e) {}
-      applyTheme(savedDark);
-      renderGrid();
+    btnGetGps.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        gpsStatusEl.className = 'gps-status err';
+        gpsStatusEl.textContent = 'Este navegador no admite geolocalización GPS.';
+        return;
+      }
+      gpsStatusEl.className = 'gps-status';
+      gpsStatusEl.textContent = 'Buscando señal GPS/GNSS... Si estás sin cobertura o en zona de monte/barranco, puede tardar unos segundos.';
+      btnGetGps.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          btnGetGps.disabled = false;
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          const acc = Math.round(pos.coords.accuracy);
+          const alt = pos.coords.altitude !== null ? Math.round(pos.coords.altitude) + ' m' : 'No disp.';
+
+          gpsLatEl.textContent = lat.toFixed(6);
+          gpsLonEl.textContent = lon.toFixed(6);
+          gpsDmsEl.textContent = `${toDMS(lat, true)}  /  ${toDMS(lon, false)}`;
+          gpsAccEl.textContent = `±${acc} m`;
+          gpsAltEl.textContent = alt;
+
+          lastCoordsText = `Lat: ${lat.toFixed(6)}, Lon: ${lon.toFixed(6)} (GMS: ${toDMS(lat, true)}, ${toDMS(lon, false)}) · Precisión: ±${acc} m`;
+          btnCopyGps.disabled = false;
+          btnOpenMaps.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
+          btnOpenMaps.style.display = 'block';
+
+          gpsStatusEl.className = 'gps-status ok';
+          gpsStatusEl.textContent = 'Coordenadas obtenidas correctamente.';
+        },
+        err => {
+          btnGetGps.disabled = false;
+          gpsStatusEl.className = 'gps-status err';
+          if (err.code === 1) {
+            gpsStatusEl.textContent = 'Permiso denegado. Activa el permiso de ubicación en el navegador o ajustes del móvil.';
+          } else if (err.code === 2) {
+            gpsStatusEl.textContent = 'Posición no disponible. Sal a cielo abierto e inténtalo de nuevo.';
+          } else if (err.code === 3) {
+            gpsStatusEl.textContent = 'Tiempo agotado buscando señal GPS. Inténtalo de nuevo.';
+          } else {
+            gpsStatusEl.textContent = 'No se pudo obtener la ubicación.';
+          }
+        },
+        { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+      );
+    });
+
+    btnCopyGps.addEventListener('click', () => {
+      if (!lastCoordsText) return;
+      const ta = document.createElement('textarea');
+      ta.value = lastCoordsText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Coordenadas copiadas al portapapeles');
     });
   </script>
 </body>
